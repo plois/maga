@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа турнірів штучного інтелекту</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .bot-section {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+        
+        .bot-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .tournament-list {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .tournament-card {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+            transition: transform 0.2s;
+        }
+        
+        .tournament-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tournament-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .tournament-card .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .status-created {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-running {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-finished {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .status-error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .tournament-actions {
+            margin-top: 15px;
+        }
+        
+        .tournament-actions button {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .results {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .results h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .score-board {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .template-card {
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .template-card:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+        
+        .template-card h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .template-card .description {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .template-card .meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .difficulty-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .difficulty-beginner {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .difficulty-intermediate {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .difficulty-advanced {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .bot-list {
+            margin: 15px 0;
+        }
+        
+        .bot-item {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        
+        .bot-item h5 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        
+        .bot-item .bot-meta {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .game-details {
+            margin: 15px 0;
+        }
+        
+        .game-item {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .game-item h5 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .participation-list {
+            margin: 10px 0;
+        }
+        
+        .participation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-card h4 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+        }
+        
+        .stat-card .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Enhanced Results Display Styles */
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .score-item.winner {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-left-color: #ff6b35;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .bot-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .score-value {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .winner-announcement {
+            text-align: center;
+            font-size: 1.3em;
+            color: #ff6b35;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-radius: 10px;
+            border: 2px solid #ffd700;
+        }
+        
+        .game-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .game-stats p {
+            margin: 5px 0;
+            color: #555;
+        }
+        
+        .bot-performance {
+            margin: 30px 0;
+        }
+        
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .performance-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .performance-item h5 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .performance-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .stat:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stat-value.alive {
+            color: #28a745;
+        }
+        
+        .stat-value.dead {
+            color: #dc3545;
+        }
+        
+        .detailed-steps {
+            margin: 30px 0;
+        }
+        
+        .steps-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .step-item {
+            padding: 15px;
+            border-bottom: 1px solid #e1e5e9;
+            transition: background-color 0.2s ease;
+        }
+        
+        .step-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .step-item:last-child {
+            border-bottom: none;
+        }
+        
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .step-turn {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .step-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .step-description {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .step-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .detail-item {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .detail-item strong {
+            color: #667eea;
+        }
+        
+        /* Delete functionality styles */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9em;
+            min-width: auto;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c82333 0%, #a71e2a 100%);
+            transform: translateY(-1px);
+        }
+        
+        .tournament-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .confirmation-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .confirmation-content h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .confirmation-content p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .confirmation-actions .btn {
+            min-width: 100px;
+        }
+        
+        /* Game type selection enhancements */
+        .form-group select {
+            background-image: none;
+        }
+        
+        .form-group select option {
+            padding: 8px;
+        }
+        
+        .game-type-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .game-rules-panel {
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .game-rules-panel h4 {
+            color: #333;
+            margin: 0 0 15px 0;
+            font-size: 1.1em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+        
+        .game-rules-panel .rule-section {
+            margin-bottom: 20px;
+        }
+        
+        .game-rules-panel .rule-section h5 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+            font-size: 1em;
+        }
+        
+        .game-rules-panel .rule-section ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        
+        .game-rules-panel .rule-section li {
+            margin: 5px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .game-rules-panel .rule-section p {
+            margin: 5px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .game-type-description.fighting {
+            color: #dc3545;
+        }
+        
+        .game-type-description.simple {
+            color: #28a745;
+        }
+        
+        /* Game Replay Styles */
+        .game-replay-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        .game-replay-section.hidden {
+            display: none;
+        }
+        
+        .replay-modal {
+            background: white;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            width: 95%;
+            max-width: 1400px;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .replay-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .replay-header h3 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+        
+        .replay-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e1e5e9;
+        }
+        
+        .replay-controls-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .replay-info {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .replay-speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .replay-speed-control label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .replay-speed-control input[type="range"] {
+            width: 150px;
+        }
+        
+        .replay-container {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(240px, 0.75fr);
+            gap: 0;
+            min-height: 600px;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .game-board-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 2px solid #e1e5e9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: auto;
+        }
+        
+        .game-board-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .game-board {
+            display: grid;
+            gap: 3px;
+            background: #2c3e50;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            grid-auto-flow: row;
+            position: relative;
+        }
+        
+        .game-board.simple-game,
+        .game-board.simple_game {
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            width: 600px;
+            height: 600px;
+            max-width: 600px;
+            max-height: 600px;
+            min-width: 600px;
+            min-height: 600px;
+        }
+        
+        .game-board.fighting-game,
+        .game-board.fighting_game {
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            width: 750px;
+            height: 750px;
+            max-width: 750px;
+            max-height: 750px;
+            min-width: 750px;
+            min-height: 750px;
+        }
+        
+        .board-cell {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: default;
+            min-width: 0;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        .board-cell:hover {
+            border-color: #667eea;
+            box-shadow: inset 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .board-cell.coordinate-label {
+            background: transparent;
+            border: none;
+            font-size: 0.55em;
+            color: #999;
+            font-weight: bold;
+            pointer-events: none;
+        }
+        
+        .board-cell .coordinate-label {
+            position: absolute;
+            font-size: 0.5em;
+            color: #999;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .board-cell.last-action {
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.6);
+            border: 2px solid #667eea;
+        }
+        
+        .board-cell.obstacle {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .board-cell.power-up {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .board-cell.item {
+            background: #28a745;
+            color: white;
+        }
+        
+        .board-cell.has-item {
+            background-color: rgba(255, 230, 150, 0.25);
+            box-shadow: inset 0 0 12px rgba(255, 193, 7, 0.4);
+        }
+        
+        .item-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 70%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #fff;
+            box-shadow: inset 0 0 4px rgba(255,255,255,0.7), 0 2px 6px rgba(0,0,0,0.2);
+            z-index: 3;
+            pointer-events: none;
+            background: #f7e246;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .item-marker.overlay {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7em;
+            top: auto;
+            left: auto;
+            right: 4px;
+            bottom: 4px;
+            transform: none;
+            border: 2px solid rgba(255,255,255,0.85);
+        }
+        
+        .item-marker.score {
+            background: #f7e246;
+            color: #5b4100;
+        }
+        
+        .item-marker.health {
+            background: #17a2b8;
+        }
+        
+        .item-marker.special {
+            background: #ff9800;
+            color: #222;
+        }
+        
+        .bot-marker {
+            width: 85%;
+            height: 85%;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            animation: pulse 2s infinite;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        
+        .bot-marker .bot-number {
+            font-size: 1.2em;
+            line-height: 1;
+        }
+        
+        .bot-marker .bot-health {
+            font-size: 0.6em;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+        
+        .bot-marker .bot-name {
+            font-size: 0.5em;
+            margin-top: 1px;
+            opacity: 0.8;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .bot-marker.bot-0 { background: #dc3545; }
+        .bot-marker.bot-1 { background: #007bff; }
+        .bot-marker.bot-2 { background: #28a745; }
+        .bot-marker.bot-3 { background: #ffc107; color: #000; }
+        .bot-marker.bot-4 { background: #6f42c1; }
+        .bot-marker.bot-5 { background: #fd7e14; }
+        .bot-marker.bot-6 { background: #20c997; }
+        .bot-marker.bot-7 { background: #e83e8c; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes botAppear {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes botMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(var(--move-x), var(--move-y)); }
+        }
+        
+        .board-cell.has-bot {
+            z-index: 10;
+        }
+        
+        .board-cell.power-up {
+            position: relative;
+        }
+        
+        .board-cell.power-up::before {
+            content: '⚡';
+            position: absolute;
+            font-size: 1.5em;
+            animation: pulse 1s infinite;
+            z-index: 1;
+        }
+        
+        .board-cell.item {
+            position: relative;
+        }
+        
+        .board-cell.item::before {
+            content: '★';
+            position: absolute;
+            font-size: 1.5em;
+            animation: pulse 1s infinite;
+            z-index: 1;
+        }
+        
+        .board-legend {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #e1e5e9;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .board-legend h5 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .legend-color.bot-0 { background: #dc3545; }
+        .legend-color.bot-1 { background: #007bff; }
+        .legend-color.bot-2 { background: #28a745; }
+        .legend-color.bot-3 { background: #ffc107; }
+        .legend-color.bot-4 { background: #6f42c1; }
+        .legend-color.bot-5 { background: #fd7e14; }
+        .legend-color.bot-6 { background: #20c997; }
+        .legend-color.bot-7 { background: #e83e8c; }
+        
+        .current-action-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .current-action-info h5 {
+            margin: 0 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .current-action-info p {
+            margin: 6px 0;
+            font-size: 0.95em;
+            opacity: 0.98;
+            line-height: 1.6;
+        }
+        
+        .current-action-info strong {
+            font-size: 1.05em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .replay-sidebar {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            overflow: hidden;
+            max-width: 310px;
+        }
+        
+        .replay-stats-panel {
+            padding: 16px;
+            border-bottom: 2px solid #e1e5e9;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        
+        .replay-stats-panel h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .replay-stats-panel .rule-section {
+            margin-bottom: 15px;
+        }
+        
+        .replay-stats-panel .rule-section h5 {
+            color: #667eea;
+            margin: 0 0 8px 0;
+            font-size: 0.95em;
+        }
+        
+        .replay-stats-panel .rule-section ul {
+            margin: 5px 0;
+            padding-left: 18px;
+        }
+        
+        .replay-stats-panel .rule-section li {
+            margin: 3px 0;
+            color: #555;
+            line-height: 1.4;
+            font-size: 0.85em;
+        }
+        
+        .replay-stats-panel .rule-section p {
+            margin: 5px 0;
+            color: #555;
+            line-height: 1.4;
+            font-size: 0.85em;
+        }
+        
+        .action-log-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .action-log-container h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .action-log {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .action-entry {
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            font-size: 0.9em;
+            position: relative;
+        }
+        
+        .action-entry.current {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+            animation: highlight 1s ease-in-out;
+        }
+        
+        .action-entry.move { border-left-color: #28a745; }
+        .action-entry.attack { border-left-color: #dc3545; }
+        .action-entry.defend { border-left-color: #ffc107; }
+        .action-entry.collect { border-left-color: #17a2b8; }
+        .action-entry.special { border-left-color: #6f42c1; }
+        .action-entry.failed {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .action-entry .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            border-radius: 999px;
+            padding: 2px 8px;
+            margin-left: 8px;
+        }
+        .status-success {
+            background: #e6f4ea;
+            color: #1e7e34;
+        }
+        .status-failed {
+            background: #fdecea;
+            color: #c0392b;
+        }
+        
+        @keyframes highlight {
+            0% { background: #fff3cd; }
+            100% { background: #e3f2fd; }
+        }
+        
+        .action-header {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .action-details {
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .bot-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        
+        .bot-stat {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            border: 3px solid #e1e5e9;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .bot-stat:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .bot-stat h5 {
+            margin: 0 0 12px 0;
+            font-size: 1em;
+            color: #333;
+            font-weight: bold;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e1e5e9;
+        }
+        
+        .bot-stat .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.9em;
+            padding: 4px 0;
+        }
+        
+        .bot-stat .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .bot-stat .stat-value {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .bot-stat .stat-value.high {
+            color: #28a745;
+        }
+        
+        .bot-stat .stat-value.medium {
+            color: #ffc107;
+        }
+        
+        .bot-stat .stat-value.low {
+            color: #dc3545;
+        }
+        
+        .stat-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 2px 0;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .stat-fill.health { background: #28a745; }
+        .stat-fill.energy { background: #007bff; }
+        .stat-fill.armor { background: #6c757d; }
+        
+        /* Detailed Steps Display Styles */
+        .detailed-steps {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .detailed-steps h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .steps-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e1e5e9;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        .step-item {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .step-turn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4px 12px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.35);
+            letter-spacing: 0.02em;
+        }
+        
+        .step-time {
+            font-size: 0.82em;
+            color: #4c5d7a;
+            font-weight: 500;
+        }
+        
+        .step-description {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .step-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .detail-item {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .detail-item strong {
+            color: #667eea;
+        }
+
+        .score-breakdown {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9ff;
+            border: 1px solid #dfe3ff;
+            border-radius: 10px;
+        }
+        
+        .score-breakdown h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        
+        .breakdown-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 14px;
+            border: 1px solid #e1e5e9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        
+        .breakdown-card h5 {
+            margin: 0 0 10px;
+            font-size: 1em;
+            color: #333;
+        }
+        
+        .breakdown-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .breakdown-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e1e5e9;
+        }
+        
+        .breakdown-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .breakdown-list span:last-child {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .tiebreaker-note {
+            font-size: 0.85em;
+            color: #4c5d7a;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Платформа турнірів штучного інтелекту</h1>
+            <p>Змагайтеся зі своїми програмами штучного інтелекту в захоплюючих турнірах!</p>
+        </div>
+        
+        <div class="content">
+            <!-- Create Tournament Section -->
+            <div class="section">
+                <h2>Створити новий турнір</h2>
+                
+                <!-- Tournament Templates -->
+                <div class="form-group">
+                    <label>Шаблони турнірів</label>
+                    <button type="button" class="btn btn-secondary" onclick="showTemplates()">Вибрати шаблон</button>
+                    <button type="button" class="btn" onclick="hideTemplates()">Власний турнір</button>
+                </div>
+                
+                <div id="templatesSection" class="hidden">
+                    <h3>Виберіть шаблон</h3>
+                    <div id="templatesList">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+                
+                <form id="tournamentForm">
+                    <div class="form-group">
+                        <label for="tournamentName">Назва турніру</label>
+                        <input type="text" id="tournamentName" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gameType">Тип гри</label>
+                        <select id="gameType" name="game_type" onchange="updateGameTypeDescription()">
+                            <option value="simple_game">Проста гра — Очки перемоги</option>
+                            <option value="simple_team_game">Командна гра — Очки перемоги (2 команди)</option>
+                            <option value="fighting_game">Бойова гра - Бой та тактика</option>
+                        </select>
+                        <div id="gameTypeDescription" class="game-type-description simple">
+                            Збирайте предмети та набирайте очки у стратегічному середовищі на основі сітки. Програми можуть переміщуватися, збирати предмети та використовувати спеціальні здібності.
+                        </div>
+                        <div id="gameRulesPanel" class="game-rules-panel"></div>
+                    </div>
+                    
+                    <div id="botsContainer">
+                        <h3>Програми</h3>
+                        <div class="bot-section">
+                            <h3>Програма 1</h3>
+                            <div class="form-group">
+                                <label>Назва програми</label>
+                                <input type="text" name="bot_name_1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Автор</label>
+                                <input type="text" name="bot_author_1">
+                            </div>
+                            <div class="form-group">
+                                <label>Мова програмування</label>
+                                <select name="bot_language_1">
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Код програми</label>
+                                <textarea name="bot_code_1" placeholder="Введіть код вашої програми тут..." required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="bot-section">
+                            <h3>Програма 2</h3>
+                            <div class="form-group">
+                                <label>Назва програми</label>
+                                <input type="text" name="bot_name_2" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Автор</label>
+                                <input type="text" name="bot_author_2">
+                            </div>
+                            <div class="form-group">
+                                <label>Мова програмування</label>
+                                <select name="bot_language_2">
+                                    <option value="python">Python</option>
+                                    <option value="java">Java</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Код програми</label>
+                                <textarea name="bot_code_2" placeholder="Введіть код вашої програми тут..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Створити турнір</button>
+                </form>
+            </div>
+            
+            <!-- Tournaments List Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Турніри</h2>
+                    <button class="btn btn-danger" onclick="clearAllTournaments()" title="Очистити всю історію турнірів">Очистити всю історію</button>
+                </div>
+                <div id="tournamentsList" class="tournament-list">
+                    <div class="loading">Завантаження турнірів...</div>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="resultsSection" class="section hidden">
+                <div class="section-header results-inline-header">
+                    <h2>Результати турніру</h2>
+                    <button id="resultsCollapseBtn" class="btn btn-secondary btn-small" onclick="toggleInlineResults()">Сховати блок</button>
+                </div>
+                <div id="resultsSectionBody">
+                    <div id="resultsContent"></div>
+                    
+                    <!-- Game Replay Section -->
+                    <div id="gameReplaySection" class="game-replay-section hidden">
+                        <div class="replay-modal">
+                            <div class="replay-header">
+                                <h3>🎮 Повтор гри</h3>
+                                <button class="btn" onclick="closeReplay()" style="background: rgba(255,255,255,0.2); border: 1px solid white;">✕ Закрити</button>
+                            </div>
+                            
+                        <div class="replay-controls">
+                                <div class="replay-controls-group">
+                                    <button id="playPauseBtn" class="btn btn-secondary" onclick="toggleReplay()">▶ Грати</button>
+                                    <button id="stepBtn" class="btn btn-secondary" onclick="stepReplay()">⏭ Крок</button>
+                                    <button id="resetBtn" class="btn btn-secondary" onclick="resetReplay()">⏮ Скинути</button>
+                                </div>
+                                
+                                <div class="replay-speed-control">
+                                    <label>Швидкість:</label>
+                                    <input type="range" id="speedSlider" min="0.1" max="5" step="0.1" value="1" onchange="changeReplaySpeed(this.value)">
+                                    <span id="speedValue">1x</span>
+                                </div>
+                                
+                            <div class="replay-info">
+                                    <span id="currentTurn">Крок: 0</span>
+                                <span id="totalTurns">/ 0</span>
+                                    <span id="turnNumberLabel" style="font-size: 0.9em; color: #555; margin-left: 6px;">(Хід: 0)</span>
+                                    <span id="replayProgress" style="font-size: 0.9em; color: #666;">0%</span>
+                                    <span id="executionTime" style="font-size: 0.9em; color: #dc3545; margin-left: 15px;">⏱ 0ms</span>
+                            </div>
+                        </div>
+                        
+                        <div class="replay-container">
+                            <div class="game-board-container">
+                                <div id="currentActionInfo" class="current-action-info">
+                                    <h5>📋 Поточна дія</h5>
+                                    <p id="currentActionText">Ініціалізація гри...</p>
+                                </div>
+                                <div class="game-board-wrapper">
+                                <div id="gameBoard" class="game-board"></div>
+                            </div>
+                                <div id="boardLegend" class="board-legend"></div>
+                                <div id="botStatsReplay" class="bot-stats" style="margin-top: 20px; width: 100%; max-width: 600px;"></div>
+                            </div>
+                            
+                            <div class="replay-sidebar">
+                                <div class="replay-stats-panel">
+                                    <h4>📋 Правила гри</h4>
+                                    <div id="replayGameRules"></div>
+                                </div>
+                                
+                                <div class="replay-stats-panel" style="border-top: 2px solid #e1e5e9;">
+                                    <h4>📊 Статистика</h4>
+                                    <div id="replayStatsContent"></div>
+                                </div>
+                                
+                            <div class="action-log-container">
+                                    <h4>📝 Журнал дій</h4>
+                                <div id="actionLog" class="action-log"></div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tournament Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetailsModal()">&times;</span>
+            <div id="detailsContent">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tournament Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResultsModal()">&times;</span>
+            <div id="resultsModalContent">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/games/simple_game.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/games/simple_team_game.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/games/fighting_game.js') }}"></script>
+    <script>
+        // Global variables
+        let tournaments = [];
+        const GameTypeRegistry = window.GameTypeRegistry || {};
+        
+        function getGameTypeHandler(gameType) {
+            return GameTypeRegistry[gameType] || null;
+        }
+        
+        // Helper function to get display name for game types
+        function getGameTypeDisplayName(gameType) {
+            const handler = getGameTypeHandler(gameType);
+            return handler ? handler.name : gameType;
+        }
+
+        const TEAM_NAME_MAP = {
+            'team_alpha': 'Команда Альфа',
+            'team_beta': 'Команда Бета'
+            };
+
+        function formatTeamName(teamId) {
+            if (!teamId) return '';
+            if (TEAM_NAME_MAP[teamId]) return TEAM_NAME_MAP[teamId];
+            const cleaned = teamId.replace(/_/g, ' ');
+            return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+        }
+
+        function formatParticipantName(id) {
+            return formatTeamName(id) || id;
+        }
+        
+        // Update game type description based on selection
+        function updateGameTypeDescription() {
+            const gameTypeSelect = document.getElementById('gameType');
+            const descriptionDiv = document.getElementById('gameTypeDescription');
+            const rulesPanel = document.getElementById('gameRulesPanel');
+            
+            const selectedType = gameTypeSelect.value;
+            const gameInfo = getGameTypeHandler(selectedType);
+            
+            if (gameInfo) {
+                descriptionDiv.textContent = gameInfo.description;
+                const themeClass = gameInfo.themeClass || selectedType.replace(/_/g, '-');
+                descriptionDiv.className = `game-type-description ${themeClass}`;
+                
+                // Update rules panel
+                if (rulesPanel) {
+                    rulesPanel.innerHTML = `
+                        <h4>📋 Правила та умови перемоги</h4>
+                        <div class="rule-section">
+                            <h5>🎯 Мета гри</h5>
+                            <p>${gameInfo.rules.objective}</p>
+                        </div>
+                        <div class="rule-section">
+                            <h5>⚡ Доступні дії</h5>
+                            <ul>
+                                ${gameInfo.rules.actions.map(action => `<li>${action}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="rule-section">
+                            <h5>⚙️ Механіка гри</h5>
+                            <ul>
+                                ${gameInfo.rules.mechanics.map(mech => `<li>${mech}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="rule-section">
+                            <h5>🏆 Умови перемоги</h5>
+                            <p>${gameInfo.rules.victory}</p>
+                        </div>
+                        <div class="rule-section">
+                            <h5>📊 Система оцінювання</h5>
+                            <p>${gameInfo.rules.scoring}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTournaments();
+            setupEventListeners();
+            setupModalCloseHandlers();
+            // Initialize game type description
+            updateGameTypeDescription();
+        });
+        
+        function setupModalCloseHandlers() {
+            // Close modals when clicking outside
+            window.onclick = function(event) {
+                const detailsModal = document.getElementById('detailsModal');
+                const resultsModal = document.getElementById('resultsModal');
+                
+                if (event.target === detailsModal) {
+                    closeDetailsModal();
+                }
+                if (event.target === resultsModal) {
+                    closeResultsModal();
+                }
+            }
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('tournamentForm').addEventListener('submit', handleTournamentSubmit);
+        }
+        
+        async function loadTournaments() {
+            try {
+                const response = await fetch('/api/tournaments');
+                tournaments = await response.json();
+                displayTournaments();
+            } catch (error) {
+                console.error('Error loading tournaments:', error);
+                document.getElementById('tournamentsList').innerHTML = 
+                    '<div class="error">Помилка завантаження турнірів</div>';
+            }
+        }
+        
+        function displayTournaments() {
+            const container = document.getElementById('tournamentsList');
+            
+            if (tournaments.length === 0) {
+                container.innerHTML = '<div class="loading">Турніри не знайдені</div>';
+                return;
+            }
+            
+            const statusNames = {
+                'created': 'Створено',
+                'running': 'Триває',
+                'finished': 'Завершено',
+                'error': 'Помилка'
+            };
+            
+            container.innerHTML = tournaments.map(tournament => `
+                <div class="tournament-card">
+                    <h3>${tournament.name}</h3>
+                    <div class="status status-${tournament.status}">${statusNames[tournament.status] || tournament.status.toUpperCase()}</div>
+                    <p><strong>Тип гри:</strong> ${getGameTypeDisplayName(tournament.game_type)}</p>
+                    <p><strong>Програми:</strong> ${tournament.bot_count}</p>
+                    <p><strong>Створено:</strong> ${new Date(tournament.created_at).toLocaleString('uk-UA')}</p>
+                    
+                    <div class="tournament-actions">
+                        <button class="btn btn-secondary" onclick="viewTournament(${tournament.id})">Переглянути деталі</button>
+                        ${tournament.status === 'created' ? 
+                            `<button class="btn btn-success" onclick="runTournament(${tournament.id})">Запустити турнір</button>` : 
+                            ''
+                        }
+                        ${tournament.status === 'finished' ? 
+                            `<button class="btn" onclick="viewResults(${tournament.id})">Переглянути результати</button>` : 
+                            ''
+                        }
+                        ${tournament.status === 'error' ? 
+                            `<button class="btn btn-danger" onclick="rerunTournament(${tournament.id})">Перезапустити турнір</button>` : 
+                            ''
+                        }
+                        ${tournament.status === 'running' ? 
+                            `<button class="btn btn-secondary" onclick="viewTournament(${tournament.id})">Переглянути прогрес</button>` : 
+                            ''
+                        }
+                        <button class="btn btn-danger btn-small" onclick="deleteTournament(${tournament.id}, '${tournament.name}')" title="Видалити турнір">Видалити</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        async function handleTournamentSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            
+            // Dynamically collect all bots from the form
+            const bots = [];
+            let botIndex = 1;
+            
+            while (true) {
+                const botName = formData.get(`bot_name_${botIndex}`);
+                const botCode = formData.get(`bot_code_${botIndex}`);
+                
+                // Stop if no more bots found
+                if (!botName && !botCode) {
+                    break;
+                }
+                
+                // Only add bot if it has required fields
+                if (botName && botCode) {
+                    bots.push({
+                        name: botName,
+                        author: formData.get(`bot_author_${botIndex}`) || '',
+                        language: formData.get(`bot_language_${botIndex}`) || 'python',
+                        code: botCode
+                    });
+                }
+                
+                botIndex++;
+            }
+            
+            // Validate that we have at least 2 bots
+            if (bots.length < 2) {
+                showMessage('Потрібно мінімум 2 програми для створення турніру', 'error');
+                return;
+            }
+            
+            const tournamentData = {
+                name: formData.get('name'),
+                game_type: formData.get('game_type'),
+                bots: bots
+            };
+            
+            try {
+                const response = await fetch('/api/tournaments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(tournamentData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage('Турнір успішно створено!', 'success');
+                    event.target.reset();
+                    loadTournaments();
+                } else {
+                    showMessage(`Помилка: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка створення турніру: ${error.message}`, 'error');
+            }
+        }
+        
+        async function runTournament(tournamentId) {
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}/run`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage('Турнір запущено!', 'success');
+                    loadTournaments();
+                } else {
+                    showMessage(`Помилка: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка запуску турніру: ${error.message}`, 'error');
+            }
+        }
+        
+        async function viewResults(tournamentId) {
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}/results`);
+                const results = await response.json();
+                
+                if (response.ok) {
+                    displayResultsModal(results);
+                    document.getElementById('resultsModal').style.display = 'block';
+                } else {
+                    showMessage(`Помилка: ${results.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка завантаження результатів: ${error.message}`, 'error');
+            }
+        }
+        
+        function displayResultsModal(results) {
+            const content = document.getElementById('resultsModalContent');
+            
+            content.innerHTML = `
+                <h2>Результати турніру</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Переможець</h4>
+                        <div class="stat-value">${results.winner || 'Не визначено'}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Тривалість</h4>
+                        <div class="stat-value">${results.game_duration ? results.game_duration.toFixed(2) + 'с' : 'Н/Д'}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Всього ходів</h4>
+                        <div class="stat-value">${results.total_turns || 'Н/Д'}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Повтор доступний</h4>
+                        <div class="stat-value">${results.replay_available ? 'Так' : 'Ні'}</div>
+                    </div>
+                </div>
+                
+                ${results.scores ? `
+                    <h3>Фінальні рахунки</h3>
+                    <div class="participation-list">
+                        ${Object.entries(results.scores)
+                            .sort(([,a], [,b]) => b - a)
+                            .map(([bot, score], index) => `
+                                <div class="participation-item" style="background: ${index === 0 ? '#e8f5e8' : '#f8f9fa'};">
+                                    <span><strong>${index === 0 ? '1-е місце: ' : ''}${bot}</strong></span>
+                                    <span><strong>${score} очок</strong></span>
+                                </div>
+                            `).join('')}
+                    </div>
+                ` : ''}
+                
+                ${results.error ? `
+                    <div class="error">
+                        <strong>Помилка:</strong> ${results.error}
+                    </div>
+                ` : ''}
+                
+                <div class="tournament-actions" style="margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="closeResultsModal()">Закрити</button>
+                    <button class="btn" onclick="viewTournament(${results.tournament_id || ''})">Переглянути деталі</button>
+                </div>
+            `;
+        }
+        
+        function toggleInlineResults() {
+            const body = document.getElementById('resultsSectionBody');
+            const toggleBtn = document.getElementById('resultsCollapseBtn');
+            if (!body) {
+                return;
+            }
+            body.classList.toggle('hidden');
+            if (toggleBtn) {
+                const hidden = body.classList.contains('hidden');
+                toggleBtn.textContent = hidden ? 'Показати блок' : 'Сховати блок';
+            }
+        }
+        
+        function displayResults(results) {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            // Create detailed steps display
+            let detailedStepsHtml = '';
+            if (results.metadata && results.metadata.detailed_steps) {
+                detailedStepsHtml = `
+                    <div class="detailed-steps">
+                        <h4>Ходи та дії гри</h4>
+                        <div class="steps-container">
+                            ${results.metadata.detailed_steps.map((step, index) => `
+                                <div class="step-item">
+                                    <div class="step-header">
+                                        <span class="step-turn">
+                                            Крок ${index + 1}${typeof step.turn === 'number' ? ` • Хід ${step.turn + 1}` : ''}
+                                        </span>
+                                        <span class="step-time">${step.timestamp?.toFixed(1)}с</span>
+                                    </div>
+                                    <div class="step-description">${step.description}</div>
+                                    ${step.details ? `
+                                        <div class="step-details">
+                                            ${Object.entries(step.details).map(([key, value]) => `
+                                                <span class="detail-item">
+                                                    <strong>${key.replace(/_/g, ' ')}:</strong> 
+                                                    ${typeof value === 'object' ? JSON.stringify(value) : value}
+                                                </span>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Score breakdown for victory points
+            let scoreBreakdownHtml = '';
+            if (results.metadata && results.metadata.tiebreaker_breakdown) {
+                const breakdownEntries = Object.entries(results.metadata.tiebreaker_breakdown);
+                const breakdownCards = breakdownEntries.map(([botId, breakdown]) => {
+                    const baseScore = Number(breakdown.base_score || 0);
+                    const successRate = Number(breakdown.success_rate || 0);
+                    const avgTime = Number(breakdown.average_action_time || 0);
+                    const distance = Number(breakdown.distance_traveled || 0);
+                    const penalties = Number(breakdown.penalties || 0);
+                    const itemsCollected = Number(breakdown.items_collected || 0);
+                    const slowActions = Number(breakdown.slow_actions || 0);
+                    const errorsCount = Number(breakdown.errors_count || 0);
+                    const finalScore = Number(results.scores?.[botId] || 0).toFixed(1);
+                    
+                    return `
+                        <div class="breakdown-card">
+                            <h5>${formatParticipantName(botId)} — ${finalScore} оч.</h5>
+                            <ul class="breakdown-list">
+                                <li><span>Базові очки:</span><span>${baseScore.toFixed(1)}</span></li>
+                                <li><span>Штрафи:</span><span>−${penalties.toFixed(2)}</span></li>
+                                <li><span>Кінцевий рахунок:</span><span>${finalScore}</span></li>
+                                <li><span>Зібрано жетонів:</span><span>${itemsCollected}</span></li>
+                                <li><span>Помилок:</span><span>${errorsCount}</span></li>
+                                <li><span>Повільних дій:</span><span>${slowActions}</span></li>
+                                <li><span>Ефективність:</span><span>${(successRate * 100).toFixed(0)}%</span></li>
+                                <li><span>Середній час:</span><span>${avgTime ? formatRelativeTime(avgTime) : '—'}</span></li>
+                                <li><span>Дистанція:</span><span>${distance.toFixed(1)}</span></li>
+                            </ul>
+                        </div>
+                    `;
+                }).join('');
+                
+                const rulesNote = results.metadata.tiebreaker_rules ? 
+                    `<p class="tiebreaker-note"><strong>Тай-брейки:</strong> ${results.metadata.tiebreaker_rules.join(' → ')}</p>` : '';
+                
+                scoreBreakdownHtml = `
+                    <div class="score-breakdown">
+                        <h4>Як нараховано очки перемоги</h4>
+                        <div class="breakdown-grid">
+                            ${breakdownCards}
+                        </div>
+                        ${rulesNote}
+                    </div>
+                `;
+            }
+            
+            // Create bot performance summary
+            let botPerformanceHtml = '';
+            if (results.metadata && results.metadata.final_health) {
+                botPerformanceHtml = `
+                    <div class="bot-performance">
+                        <h4>Підсумок роботи програм</h4>
+                        <div class="performance-grid">
+                            ${Object.entries(results.metadata.final_health).map(([botId, health]) => `
+                                <div class="performance-item">
+                                    <h5>${botId}</h5>
+                                    <div class="performance-stats">
+                                        <div class="stat">
+                                            <span class="stat-label">Фінальне здоров'я:</span>
+                                            <span class="stat-value ${health > 0 ? 'alive' : 'dead'}">${health}</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-label">Фінальна енергія:</span>
+                                            <span class="stat-value">${results.metadata.final_energy?.[botId] || 0}</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-label">Фінальний рахунок:</span>
+                                            <span class="stat-value">${results.scores?.[botId] || 0}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultsContent.innerHTML = `
+                <div class="results">
+                    <h3>Фінальні результати</h3>
+                    <div class="score-board">
+                        ${Object.entries(results.scores || {})
+                            .sort(([,a], [,b]) => b - a)
+                            .map(([bot, score], index) => `
+                                <div class="score-item ${index === 0 ? 'winner' : ''}">
+                                    <span class="bot-name">
+                                        ${index === 0 ? '1-е місце: ' : index === 1 ? '2-е місце: ' : index === 2 ? '3-є місце: ' : ''}
+                                        <strong>${formatParticipantName(bot)}</strong>
+                                    </span>
+                                    <span class="score-value">${score.toFixed(1)} очок</span>
+                                </div>
+                            `).join('')}
+                    </div>
+                    ${results.winner ? `<p class="winner-announcement"><strong>Переможець:</strong> ${formatParticipantName(results.winner)}</p>` : ''}
+                    <div class="game-stats">
+                        <p><strong>Тривалість гри:</strong> ${results.game_duration?.toFixed(2)} секунд</p>
+                        <p><strong>Всього ходів:</strong> ${results.total_turns}</p>
+                        <p><strong>Тип гри:</strong> ${results.metadata?.game_type || 'Невідомо'}</p>
+                        ${results.metadata && results.metadata.detailed_steps ? 
+                            `<button class="btn btn-primary" onclick="showGameReplayFromResults()" style="margin-top: 10px;">Переглянути повтор гри</button>` : 
+                            ''
+                        }
+                    </div>
+                    ${scoreBreakdownHtml}
+                    ${botPerformanceHtml}
+                    ${detailedStepsHtml}
+                    ${scoreBreakdownHtml ? `
+                        <div class="score-breakdown">
+                            <h4>Пояснення показників</h4>
+                            <p class="tiebreaker-note">
+                                <strong>Базові очки:</strong> по 1 балу за кожен зібраний жетон «Очки перемоги».<br>
+                                <strong>Штрафи:</strong> віднімають 0.1 очка за кожну помилку або надто повільну дію програми (накопичуються).<br>
+                                <strong>Кінцевий рахунок:</strong> обчислюється як <em>базові очки − штрафи</em>. Усі інші показники інформаційні.<br>
+                                <strong>Інші показники (предмети, ефективність, швидкість, дистанція)</strong> показуються для розуміння тай-брейків та стратегії, але не додають очок напряму.
+                            </p>
+                        </div>
+                    ` : ''}
+                    
+                    ${results.metadata?.bot_metrics ? `
+                        <div class="bot-performance" style="margin-top: 30px;">
+                            <h4>Детальна продуктивність програм</h4>
+                            <div class="performance-grid">
+                                ${Object.entries(results.metadata.bot_metrics).map(([botId, metrics]) => `
+                                    <div class="performance-item">
+                                        <h5>${botId.toUpperCase()}</h5>
+                                        <div class="performance-stats">
+                                            <div class="stat">
+                                                <span class="stat-label">Дій виконано:</span>
+                                                <span class="stat-value">${metrics.actions_count || 0}</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-label">Успішних дій:</span>
+                                                <span class="stat-value">${metrics.successful_actions || 0}</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-label">Помилок:</span>
+                                                <span class="stat-value">${metrics.errors_count || 0}</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-label">Середній час виконання:</span>
+                                                <span class="stat-value">${metrics.average_action_time ? (metrics.average_action_time * 1000).toFixed(2) + 'ms' : 'N/A'}</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-label">Загальний час:</span>
+                                                <span class="stat-value">${metrics.total_execution_time ? metrics.total_execution_time.toFixed(3) + 's' : 'N/A'}</span>
+                                            </div>
+                                            ${metrics.damage_dealt ? `
+                                                <div class="stat">
+                                                    <span class="stat-label">Завдано шкоди:</span>
+                                                    <span class="stat-value">${metrics.damage_dealt}</span>
+                                                </div>
+                                            ` : ''}
+                                            ${metrics.items_collected ? `
+                                                <div class="stat">
+                                                    <span class="stat-label">Зібрано предметів:</span>
+                                                    <span class="stat-value">${metrics.items_collected}</span>
+                                                </div>
+                                            ` : ''}
+                                            ${metrics.distance_traveled ? `
+                                                <div class="stat">
+                                                    <span class="stat-label">Пройдено відстань:</span>
+                                                    <span class="stat-value">${metrics.distance_traveled.toFixed(1)}</span>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            // Store results globally for replay
+            currentGameData = results;
+            
+            // Show game replay section if detailed steps are available
+            if (results.metadata && results.metadata.detailed_steps && results.metadata.detailed_steps.length > 0) {
+                // Auto-show replay with small delay to ensure DOM is ready
+                setTimeout(() => {
+                showGameReplay(results);
+                }, 200);
+            } else {
+                console.warn('No detailed steps available for replay');
+            }
+            
+            resultsSection.classList.remove('hidden');
+            const body = document.getElementById('resultsSectionBody');
+            if (body && body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+            }
+            const toggleBtn = document.getElementById('resultsCollapseBtn');
+            if (toggleBtn) {
+                toggleBtn.textContent = 'Сховати блок';
+            }
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        async function viewResults(tournamentId) {
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}/results`);
+                const results = await response.json();
+                
+                if (response.ok) {
+                    displayResults(results);
+                } else {
+                    showMessage(`Помилка: ${results.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка завантаження результатів турніру: ${error.message}`, 'error');
+            }
+        }
+        
+        async function viewTournament(tournamentId) {
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}/details`);
+                const details = await response.json();
+                
+                if (response.ok) {
+                    displayTournamentDetails(details);
+                    document.getElementById('detailsModal').style.display = 'block';
+                } else {
+                    showMessage(`Помилка: ${details.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка завантаження деталей турніру: ${error.message}`, 'error');
+            }
+        }
+        
+        function displayTournamentDetails(details) {
+            const content = document.getElementById('detailsContent');
+            const tournament = details.tournament;
+            const bots = details.bots;
+            const games = details.games;
+            
+            const statusNames = {
+                'created': 'Створено',
+                'running': 'Триває',
+                'finished': 'Завершено',
+                'error': 'Помилка',
+                'pending': 'Очікується',
+                'completed': 'Завершено'
+            };
+            
+            content.innerHTML = `
+                <h2>${tournament.name}</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Статус</h4>
+                        <div class="stat-value status-${tournament.status}">${statusNames[tournament.status] || tournament.status.toUpperCase()}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Тип гри</h4>
+                        <div class="stat-value">${getGameTypeDisplayName(tournament.game_type)}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Програми</h4>
+                        <div class="stat-value">${bots.length}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Ігри</h4>
+                        <div class="stat-value">${games.length}</div>
+                    </div>
+                </div>
+                
+                <h3>Інформація про турнір</h3>
+                <p><strong>Створено:</strong> ${new Date(tournament.created_at).toLocaleString('uk-UA')}</p>
+                ${tournament.started_at ? `<p><strong>Запущено:</strong> ${new Date(tournament.started_at).toLocaleString('uk-UA')}</p>` : ''}
+                ${tournament.finished_at ? `<p><strong>Завершено:</strong> ${new Date(tournament.finished_at).toLocaleString('uk-UA')}</p>` : ''}
+                
+                <h3>Програми</h3>
+                <div class="bot-list">
+                    ${bots.map(bot => `
+                        <div class="bot-item">
+                            <h5>${bot.name}</h5>
+                            <div class="bot-meta">
+                                <strong>Мова:</strong> ${bot.language} | 
+                                <strong>Автор:</strong> ${bot.author || 'Невідомо'} | 
+                                <strong>Статус:</strong> ${bot.is_valid ? 'Валідна' : 'Невалідна'}
+                                ${bot.validation_errors ? `<br><strong>Помилки:</strong> ${bot.validation_errors}` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <h3>Ігри</h3>
+                <div class="game-details">
+                    ${games.map(game => `
+                        <div class="game-item">
+                            <h5>Гра ${game.game_number} - ${statusNames[game.status] || game.status.toUpperCase()}</h5>
+                            <div class="stats-grid" style="margin: 10px 0;">
+                                <div class="stat-card" style="padding: 10px;">
+                                    <h4>Переможець</h4>
+                                    <div class="stat-value">${game.winner || 'Не визначено'}</div>
+                                </div>
+                                <div class="stat-card" style="padding: 10px;">
+                                    <h4>Статус</h4>
+                                    <div class="stat-value status-${game.status}">${statusNames[game.status] || game.status.toUpperCase()}</div>
+                                </div>
+                                <div class="stat-card" style="padding: 10px;">
+                                    <h4>Запущено</h4>
+                                    <div class="stat-value">${game.started_at ? new Date(game.started_at).toLocaleTimeString('uk-UA') : 'Н/Д'}</div>
+                                </div>
+                                <div class="stat-card" style="padding: 10px;">
+                                    <h4>Завершено</h4>
+                                    <div class="stat-value">${game.finished_at ? new Date(game.finished_at).toLocaleTimeString('uk-UA') : 'Н/Д'}</div>
+                                </div>
+                            </div>
+                            
+                            ${game.scores ? `
+                                <div class="participation-list">
+                                    <h6>Фінальні рахунки:</h6>
+                                    ${Object.entries(game.scores)
+                                        .sort(([,a], [,b]) => b - a)
+                                        .map(([bot, score], index) => `
+                                            <div class="participation-item" style="background: ${index === 0 ? '#e8f5e8' : '#f8f9fa'};">
+                                                <span><strong>${index === 0 ? '1-е місце: ' : index === 1 ? '2-е місце: ' : index === 2 ? '3-є місце: ' : ''}${bot}</strong></span>
+                                                <span><strong>${score} очок</strong></span>
+                                            </div>
+                                        `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            ${game.participations ? `
+                                <div class="participation-list">
+                                    <h6>Детальна продуктивність:</h6>
+                                    ${game.participations.map(part => `
+                                        <div class="participation-item">
+                                            <span><strong>${part.bot_name}</strong> (${part.player_id})</span>
+                                            <span>Рахунок: <strong>${part.score}</strong> | Дії: ${part.actions_taken} | Помилки: ${part.errors_count}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            ${game.error_message ? `
+                                <div class="error" style="margin-top: 10px;">
+                                    <strong>Помилка:</strong> ${game.error_message}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+        
+        function closeResultsModal() {
+            document.getElementById('resultsModal').style.display = 'none';
+        }
+        
+        async function rerunTournament(tournamentId) {
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}/rerun`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage('Турнір перезапущено!', 'success');
+                    loadTournaments();
+                } else {
+                    showMessage(`Помилка: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showMessage(`Помилка перезапуску турніру: ${error.message}`, 'error');
+            }
+        }
+        
+        // Template functionality
+        async function showTemplates() {
+            const templatesSection = document.getElementById('templatesSection');
+            const templatesList = document.getElementById('templatesList');
+            
+            // Show section and loading state
+            templatesSection.classList.remove('hidden');
+            templatesList.innerHTML = '<div class="loading-spinner"></div>';
+            
+            try {
+                const response = await fetch('/api/tournament-templates');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const templates = await response.json();
+                
+                if (!Array.isArray(templates) || templates.length === 0) {
+                    templatesList.innerHTML = '<div class="error">Шаблони не знайдені</div>';
+                    return;
+                }
+                
+                const difficultyNames = {
+                    'beginner': 'Початківець',
+                    'intermediate': 'Середній',
+                    'advanced': 'Просунутий'
+                };
+                
+                templatesList.innerHTML = templates.map(template => {
+                    const escapedName = (template.name || '').replace(/'/g, "\\'");
+                    const escapedDesc = (template.description || '').replace(/'/g, "\\'");
+                    return `
+                    <div class="template-card" onclick="selectTemplate('${template.id}')">
+                        <h4>${escapedName}</h4>
+                        <div class="description">${escapedDesc}</div>
+                        <div class="meta">
+                            <span><strong>Програми:</strong> ${template.bot_count || 0}</span>
+                            <span><strong>Мови:</strong> ${(template.languages || []).join(', ')}</span>
+                            <span class="difficulty-badge difficulty-${template.difficulty || 'beginner'}">${difficultyNames[template.difficulty] || template.difficulty || 'Початківець'}</span>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading templates:', error);
+                templatesList.innerHTML = 
+                    `<div class="error">Помилка завантаження шаблонів: ${error.message}<br>Перевірте, чи запущений сервер.</div>`;
+            }
+        }
+        
+        function hideTemplates() {
+            document.getElementById('templatesSection').classList.add('hidden');
+        }
+        
+        async function selectTemplate(templateId) {
+            try {
+                const response = await fetch(`/api/tournament-templates/${templateId}`);
+                const template = await response.json();
+                
+                if (response.ok && template && template.bots) {
+                    // Fill the form with template data
+                    document.getElementById('tournamentName').value = template.name || '';
+                    document.getElementById('gameType').value = template.game_type || 'simple_game';
+                    updateGameTypeDescription();
+                    
+                    // Clear existing bots
+                    const botsContainer = document.getElementById('botsContainer');
+                    botsContainer.innerHTML = '<h3>Програми</h3>';
+                    
+                    // Add bots from template
+                    template.bots.forEach((bot, index) => {
+                        const botIndex = index + 1;
+                        const botSection = document.createElement('div');
+                        botSection.className = 'bot-section';
+                        
+                        // Escape HTML in code to prevent XSS
+                        const escapedCode = (bot.code || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        const escapedName = (bot.name || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        const escapedAuthor = (bot.author || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        
+                        botSection.innerHTML = `
+                            <h3>Програма ${botIndex}</h3>
+                            <div class="form-group">
+                                <label>Назва програми</label>
+                                <input type="text" name="bot_name_${botIndex}" value="${escapedName}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Автор</label>
+                                <input type="text" name="bot_author_${botIndex}" value="${escapedAuthor}">
+                            </div>
+                            <div class="form-group">
+                                <label>Мова програмування</label>
+                                <select name="bot_language_${botIndex}">
+                                    <option value="python" ${bot.language === 'python' ? 'selected' : ''}>Python</option>
+                                    <option value="java" ${bot.language === 'java' ? 'selected' : ''}>Java</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Код програми</label>
+                                <textarea name="bot_code_${botIndex}" placeholder="Введіть код вашої програми тут..." required>${escapedCode}</textarea>
+                            </div>
+                        `;
+                        botsContainer.appendChild(botSection);
+                    });
+                    
+                    hideTemplates();
+                    showMessage(`Шаблон "${template.name}" успішно завантажено!`, 'success');
+                    
+                    // Scroll to form
+                    document.getElementById('tournamentForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const errorMsg = template?.error || 'Шаблон не знайдено або має некоректну структуру';
+                    showMessage(`Помилка завантаження шаблону: ${errorMsg}`, 'error');
+                    console.error('Template loading error:', template);
+                }
+            } catch (error) {
+                showMessage(`Помилка завантаження шаблону: ${error.message}`, 'error');
+                console.error('Template loading exception:', error);
+            }
+        }
+        
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type;
+            messageDiv.textContent = message;
+            
+            const content = document.querySelector('.content');
+            content.insertBefore(messageDiv, content.firstChild);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+        
+        // Delete tournament functionality
+        async function deleteTournament(tournamentId, tournamentName) {
+            if (!confirm(`Ви впевнені, що хочете видалити турнір "${tournamentName}"?\n\nЦю дію неможливо скасувати.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/tournaments/${tournamentId}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showMessage('Турнір успішно видалено!', 'success');
+                    loadTournaments(); // Reload the tournaments list
+                } else {
+                    showMessage(result.error || 'Не вдалося видалити турнір', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting tournament:', error);
+                showMessage('Помилка видалення турніру', 'error');
+            }
+        }
+        
+        // Clear all tournaments functionality
+        async function clearAllTournaments() {
+            if (tournaments.length === 0) {
+                showMessage('Немає турнірів для очищення', 'info');
+                return;
+            }
+            
+            const confirmed = confirm(
+                `Ви впевнені, що хочете видалити ВСІ турніри?\n\n` +
+                `Це назавжди видалить ${tournaments.length} турнір(ів) та всі пов'язані дані.\n\n` +
+                `Цю дію неможливо скасувати!`
+            );
+            
+            if (!confirmed) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/tournaments/clear-all', {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showMessage(result.message, 'success');
+                    loadTournaments(); // Reload the tournaments list
+                } else {
+                    showMessage(result.error || 'Не вдалося очистити історію турнірів', 'error');
+                }
+            } catch (error) {
+                console.error('Error clearing tournaments:', error);
+                showMessage('Помилка очищення історії турнірів', 'error');
+            }
+        }
+        
+        // Game Replay Functionality
+        let currentGameData = null;
+        let currentTurn = 0;
+        let isPlaying = false;
+        let replayInterval = null;
+        let replaySpeed = 1.0;
+        let replayTimeout = null;
+        const BASE_REPLAY_DELAY = 800;
+        
+        function showGameReplay(results) {
+            console.log('showGameReplay called with:', results);
+            console.log('results.replay_data:', results.replay_data);
+            console.log('results.replay_data length:', results.replay_data?.length);
+            console.log('results.metadata:', results.metadata);
+            
+            if (!results || !results.metadata) {
+                console.error('Invalid results data:', results);
+                showMessage('Помилка: Немає даних для відтворення', 'error');
+                return;
+            }
+            
+            // Stop any previous replay timers
+            pauseReplay();
+            
+            currentGameData = results;
+            currentTurn = 0;
+            isPlaying = false;
+            
+            // Log replay_data structure
+            if (results.replay_data && results.replay_data.length > 0) {
+                console.log('First replay_data entry:', results.replay_data[0]);
+                console.log('First replay_data entry keys:', Object.keys(results.replay_data[0]));
+            } else {
+                console.warn('No replay_data found in results!');
+            }
+            
+            const replaySection = document.getElementById('gameReplaySection');
+            if (!replaySection) {
+                console.error('Replay section not found');
+                return;
+            }
+            
+            replaySection.classList.remove('hidden');
+            
+            // Initialize the game board
+            initializeGameBoard(results);
+            
+            // Initialize action log
+            initializeActionLog(results);
+            
+            // Show game rules
+            displayGameRulesInReplay(results);
+            
+            // Update controls
+            updateReplayControls();
+            
+            // Show initial state
+            if (results.metadata.detailed_steps && results.metadata.detailed_steps.length > 0) {
+            updateGameState(0);
+                
+                // Auto-start playback after initial render
+                setTimeout(() => {
+                    if (!isPlaying) {
+                        playReplay();
+                    }
+                }, 500);
+            } else {
+                console.warn('No detailed steps found');
+                // Try to show board anyway
+                updateBoardFromStep({ turn: 0 });
+            }
+        }
+        
+        function displayGameRulesInReplay(results) {
+            const rulesContainer = document.getElementById('replayGameRules');
+            if (!rulesContainer) return;
+            
+            const gameType = results.metadata?.game_type || 'simple_game';
+            const gameInfo = getGameTypeHandler(gameType);
+            
+            if (gameInfo) {
+                rulesContainer.innerHTML = `
+                    <div style="margin-bottom: 15px;">
+                        <strong style="color: #667eea;">${gameInfo.name}</strong>
+                        <p style="font-size: 0.9em; color: #666; margin: 5px 0;">${gameInfo.shortDescription}</p>
+                    </div>
+                    <div class="rule-section" style="margin-bottom: 15px;">
+                        <h5 style="font-size: 0.95em;">🎯 Мета</h5>
+                        <p style="font-size: 0.85em; margin: 5px 0;">${gameInfo.rules.objective}</p>
+                    </div>
+                    <div class="rule-section" style="margin-bottom: 15px;">
+                        <h5 style="font-size: 0.95em;">⚡ Дії</h5>
+                        <ul style="font-size: 0.8em; margin: 5px 0; padding-left: 18px;">
+                            ${gameInfo.rules.actions.slice(0, 3).map(action => `<li style="margin: 3px 0;">${action}</li>`).join('')}
+                            ${gameInfo.rules.actions.length > 3 ? '<li style="margin: 3px 0; color: #667eea; cursor: pointer;" onclick="toggleAllActions()">... та інші (натисніть для розгортання)</li>' : ''}
+                        </ul>
+                        <div id="allActions" style="display: none;">
+                            <ul style="font-size: 0.8em; margin: 5px 0; padding-left: 18px;">
+                                ${gameInfo.rules.actions.slice(3).map(action => `<li style="margin: 3px 0;">${action}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rule-section" style="margin-bottom: 15px;">
+                        <h5 style="font-size: 0.95em;">🏆 Перемога</h5>
+                        <p style="font-size: 0.85em; margin: 5px 0;">${gameInfo.rules.victory}</p>
+                    </div>
+                `;
+            } else {
+                rulesContainer.innerHTML = '<p style="color: #666; font-size: 0.9em;">Правила не знайдені</p>';
+            }
+        }
+        
+        function toggleAllActions() {
+            const allActions = document.getElementById('allActions');
+            if (allActions) {
+                allActions.style.display = allActions.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+        
+        function initializeGameBoard(results) {
+            const gameBoard = document.getElementById('gameBoard');
+            if (!gameBoard) {
+                console.error('Game board element not found');
+                return;
+            }
+            
+            const gameType = results.metadata?.game_type || 'simple_game';
+            const gameHandler = getGameTypeHandler(gameType);
+            
+            // Set board size based on game type
+            const normalizedGameType = gameHandler?.cssClass || gameType.replace(/_/g, '-');
+            gameBoard.className = `game-board ${normalizedGameType}`;
+            
+            // Also set data attribute for CSS targeting
+            gameBoard.setAttribute('data-game-type', gameType);
+            
+            // Clear existing cells
+            gameBoard.innerHTML = '';
+            
+            // Create cells
+            const size = gameHandler?.boardSize || ((gameType === 'fighting_game' || gameType === 'fighting-game') ? 15 : 10);
+            console.log('Initializing game board:', gameType, 'normalized:', normalizedGameType, 'size:', size);
+            
+            // Create cells in correct order (row by row)
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'board-cell';
+                    cell.id = `cell-${x}-${y}`;
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    cell.title = `Позиція: (${x}, ${y})`;
+                    
+                    // Add coordinate labels on edges
+                    if (x === 0 && y > 0) {
+                        const label = document.createElement('div');
+                        label.className = 'coordinate-label';
+                        label.textContent = y;
+                        label.style.position = 'absolute';
+                        label.style.left = '2px';
+                        label.style.top = '2px';
+                        label.style.zIndex = '2';
+                        cell.appendChild(label);
+                    }
+                    if (y === 0 && x > 0) {
+                        const label = document.createElement('div');
+                        label.className = 'coordinate-label';
+                        label.textContent = x;
+                        label.style.position = 'absolute';
+                        label.style.left = '2px';
+                        label.style.top = '2px';
+                        label.style.zIndex = '2';
+                        cell.appendChild(label);
+                    }
+                    
+                    gameBoard.appendChild(cell);
+                }
+            }
+            
+            // Verify grid setup
+            const expectedCells = size * size;
+            const actualCells = gameBoard.children.length;
+            console.log(`Game board initialized: ${actualCells} cells (expected ${expectedCells})`);
+            
+            if (actualCells !== expectedCells) {
+                console.error(`Cell count mismatch! Expected ${expectedCells}, got ${actualCells}`);
+            }
+            
+            // Force grid recalculation
+            gameBoard.style.display = 'none';
+            gameBoard.offsetHeight; // Trigger reflow
+            gameBoard.style.display = 'grid';
+            
+            // Verify grid is set correctly
+            const computedStyle = window.getComputedStyle(gameBoard);
+            console.log('Grid template columns:', computedStyle.gridTemplateColumns);
+            console.log('Grid template rows:', computedStyle.gridTemplateRows);
+            console.log('Grid display:', computedStyle.display);
+            console.log('Board width:', gameBoard.offsetWidth, 'height:', gameBoard.offsetHeight);
+            
+            // Initialize legend
+            initializeBoardLegend(results);
+        }
+        
+        function initializeBoardLegend(results) {
+            const legendContainer = document.getElementById('boardLegend');
+            if (!legendContainer) return;
+            
+            const gameType = results.metadata?.game_type || 'simple_game';
+            const handler = getGameTypeHandler(gameType);
+            const botNames = {};
+            const teamAssignments = results.metadata?.team_assignments || {};
+            
+            // Get bot names from results
+            if (results.metadata && results.metadata.detailed_steps) {
+                results.metadata.detailed_steps.forEach(step => {
+                    if (step.details && step.details.bot_id) {
+                        const botId = step.details.bot_id;
+                        if (!botNames[botId]) {
+                            botNames[botId] = botId.toUpperCase();
+                        }
+                    }
+                });
+            }
+            
+            // Get all bot IDs from replay data
+            const replayData = results.replay_data || [];
+            replayData.forEach(state => {
+                const positions = state.bot_positions || (state.game_state && state.game_state.bot_positions) || {};
+                Object.keys(positions).forEach(botId => {
+                    if (!botNames[botId]) {
+                        botNames[botId] = botId.toUpperCase();
+                    }
+                });
+            });
+            
+            const botCount = Object.keys(botNames).length;
+            let legendHtml = '<h5>📖 Легенда</h5><div class="legend-items">';
+            
+            // Add bot colors
+            Object.keys(botNames).forEach((botId, index) => {
+                const botNumber = botId.split('_')[1] || index;
+                const teamLabel = teamAssignments[botId] ? ` — ${formatTeamName(teamAssignments[botId])}` : '';
+                legendHtml += `
+                    <div class="legend-item">
+                        <div class="legend-color ${botId}"></div>
+                        <span><strong>${botId.toUpperCase()}</strong> (${botNumber})${teamLabel}</span>
+                    </div>
+                `;
+            });
+            
+            // Add game-specific legend entries
+            if (handler?.legendExtras?.length) {
+                handler.legendExtras.forEach(item => {
+                    legendHtml += `
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: ${item.color};"></div>
+                            <span>${item.label}</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            legendHtml += '</div>';
+            legendContainer.innerHTML = legendHtml;
+        }
+        
+        function initializeActionLog(results) {
+            const actionLog = document.getElementById('actionLog');
+            actionLog.innerHTML = '';
+            
+            const steps = results.metadata?.detailed_steps || [];
+            const replayData = results.replay_data || [];
+            
+            steps.forEach((step, index) => {
+                const actionEntry = document.createElement('div');
+                actionEntry.className = 'action-entry';
+                actionEntry.id = `action-${index}`;
+                
+                const actionType = getActionType(step.description);
+                const isSuccessful = step.details?.success !== false;
+                actionEntry.classList.add(actionType);
+                if (!isSuccessful) {
+                    actionEntry.classList.add('failed');
+                }
+                
+                const timestampLabel = typeof step.timestamp === 'number' ? formatRelativeTime(step.timestamp) : '';
+                
+                // Get execution time
+                let executionTime = 0;
+                if (step.details && step.details.execution_time) {
+                    executionTime = step.details.execution_time * 1000;
+                } else {
+                    const actionData = replayData.find(r => 
+                        (r.turn === step.turn || r.turn_number === step.turn) && 
+                        r.execution_time !== undefined
+                    );
+                    if (actionData) {
+                        executionTime = actionData.execution_time * 1000;
+                    }
+                }
+                if (!executionTime && index > 0) {
+                    const prevTime = steps[index - 1]?.timestamp;
+                    if (typeof prevTime === 'number' && typeof step.timestamp === 'number') {
+                        executionTime = Math.max((step.timestamp - prevTime) * 1000, 0);
+                    }
+                }
+                
+                const execTimeDisplay = executionTime > 0 ? 
+                    `<span style="color: ${executionTime > 100 ? '#dc3545' : executionTime > 50 ? '#ffc107' : '#28a745'}; font-weight: bold;">${formatDurationMs(executionTime)}</span>` : 
+                    '';
+                const metaParts = [];
+                if (execTimeDisplay) metaParts.push(execTimeDisplay);
+                if (timestampLabel) metaParts.push(timestampLabel);
+                
+                const humanTurn = typeof step.turn === 'number' ? step.turn + 1 : null;
+                actionEntry.innerHTML = `
+                    <div class="action-header">
+                        <span>Крок ${index + 1}${humanTurn !== null ? ` • Хід ${humanTurn}` : ''}</span>
+                        <span class="status-badge ${isSuccessful ? 'status-success' : 'status-failed'}">
+                            ${isSuccessful ? '✅ Успішно' : '⚠️ Неуспішно'}
+                        </span>
+                        <div style="float: right; font-size: 0.8em; color: #666;">
+                            ${metaParts.join(' • ')}
+                        </div>
+                    </div>
+                    <div style="font-weight: 500; margin: 4px 0;">${step.description}</div>
+                    ${step.details ? `<div class="action-details">${formatActionDetails(step.details)}</div>` : ''}
+                `;
+                
+                actionEntry.onclick = () => {
+                    if (isPlaying) pauseReplay();
+                    currentTurn = index;
+                    updateGameState(index);
+                };
+                
+                actionLog.appendChild(actionEntry);
+            });
+        }
+        
+        function getActionType(description) {
+            if (description.includes('moved') || description.includes('перемістив')) return 'move';
+            if (description.includes('attacked') || description.includes('атакував')) return 'attack';
+            if (description.includes('defended') || description.includes('захистив')) return 'defend';
+            if (description.includes('collected') || description.includes('used') || description.includes('зібрав') || description.includes('використав')) return 'collect';
+            if (description.includes('special')) return 'special';
+            return 'move';
+        }
+        
+        function formatRelativeTime(seconds) {
+            if (seconds === undefined || seconds === null) return '';
+            if (seconds >= 1) {
+                const decimals = seconds >= 10 ? 0 : 1;
+                return `${seconds.toFixed(decimals)}с`;
+            }
+            const ms = seconds * 1000;
+            if (ms >= 1) {
+                const decimals = ms >= 100 ? 0 : 1;
+                return `${ms.toFixed(decimals)}мс`;
+            }
+            return '<1мс';
+        }
+
+        function formatDurationMs(ms) {
+            if (ms === undefined || ms === null) return '';
+            if (ms >= 1000) {
+                const seconds = ms / 1000;
+                const decimals = seconds >= 10 ? 0 : 1;
+                return `${seconds.toFixed(decimals)}с`;
+            }
+            if (ms >= 1) {
+                const decimals = ms >= 100 ? 0 : 1;
+                return `${ms.toFixed(decimals)}мс`;
+            }
+            return '<1мс';
+        }
+        
+        function formatActionDetails(details) {
+            if (!details) return '';
+            
+            const parts = [];
+            if (details.damage_dealt) parts.push(`Шкода: ${details.damage_dealt}`);
+            if (details.energy_cost) parts.push(`Енергія: -${details.energy_cost}`);
+            if (details.energy_gained) parts.push(`Енергія: +${details.energy_gained}`);
+            if (details.direction) parts.push(`Напрямок: ${details.direction}`);
+            if (details.target) parts.push(`Ціль: ${details.target}`);
+            if (details.weapon) parts.push(`Зброя: ${details.weapon}`);
+            if (details.execution_time !== undefined) parts.push(`Час: ${formatDurationMs(details.execution_time * 1000)}`);
+            if (details.old_position && details.new_position) {
+                parts.push(`(${details.old_position.x},${details.old_position.y}) → (${details.new_position.x},${details.new_position.y})`);
+            }
+            
+            return parts.join(' • ');
+        }
+        
+        function updateGameState(turnIndex) {
+            if (!currentGameData || !currentGameData.metadata?.detailed_steps) return;
+            
+            const steps = currentGameData.metadata.detailed_steps;
+            const currentStep = steps[turnIndex];
+            
+            if (!currentStep) return;
+            
+            const stepNumber = turnIndex + 1;
+            const totalSteps = steps.length;
+            const humanTurn = typeof currentStep.turn === 'number' ? currentStep.turn + 1 : null;
+            
+            // Update turn display
+            document.getElementById('currentTurn').textContent = `Крок: ${stepNumber}`;
+            document.getElementById('totalTurns').textContent = `/ ${totalSteps}`;
+            const turnLabel = document.getElementById('turnNumberLabel');
+            if (turnLabel) {
+                turnLabel.textContent = humanTurn ? `(Хід: ${humanTurn})` : '';
+            }
+            
+            // Update progress
+            const progress = Math.round((turnIndex + 1) / steps.length * 100);
+            document.getElementById('replayProgress').textContent = `${progress}%`;
+            
+            // Update execution time display
+            let executionTime = 0;
+            if (currentStep.details && currentStep.details.execution_time) {
+                executionTime = currentStep.details.execution_time * 1000;
+            } else {
+                // Try to get from replay_data
+                const replayData = currentGameData.replay_data || [];
+                const actionData = replayData.find(r => 
+                    (r.turn === currentStep.turn || r.turn_number === currentStep.turn) && 
+                    r.execution_time !== undefined
+                );
+                if (actionData) {
+                    executionTime = actionData.execution_time * 1000;
+                }
+            }
+            if (!executionTime && turnIndex > 0) {
+                const prevStep = steps[turnIndex - 1];
+                if (prevStep && typeof prevStep.timestamp === 'number' && typeof currentStep.timestamp === 'number') {
+                    executionTime = Math.max((currentStep.timestamp - prevStep.timestamp) * 1000, 0);
+                }
+            }
+            
+            const execTimeElement = document.getElementById('executionTime');
+            if (execTimeElement) {
+                if (executionTime > 0) {
+                    execTimeElement.textContent = `⏱ ${formatDurationMs(executionTime)}`;
+                    execTimeElement.style.color = executionTime > 100 ? '#dc3545' : executionTime > 50 ? '#ffc107' : '#28a745';
+                } else {
+                    execTimeElement.textContent = '';
+                }
+            }
+            
+            // Update current action info
+            updateCurrentActionInfo(currentStep);
+            
+            // Scroll to current action in log
+            const actionEntry = document.getElementById(`action-${turnIndex}`);
+            if (actionEntry) {
+                actionEntry.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            
+            // Update action log highlighting
+            document.querySelectorAll('.action-entry').forEach((entry, index) => {
+                entry.classList.toggle('current', index === turnIndex);
+            });
+            
+            // Update game board based on step details
+            updateBoardFromStep(currentStep);
+            
+            // Update bot stats if available
+            updateBotStats(currentStep);
+            
+            // Update stats panel
+            updateReplayStats(currentStep);
+        }
+        
+        function updateCurrentActionInfo(step) {
+            const actionInfo = document.getElementById('currentActionInfo');
+            const actionText = document.getElementById('currentActionText');
+            
+            if (!actionInfo || !actionText) return;
+            
+            if (step.description) {
+                actionInfo.style.display = 'block';
+                
+                let infoHtml = `<strong>${step.description}</strong>`;
+                
+                if (step.details) {
+                    const details = [];
+                    if (step.details.bot_id) details.push(`🤖 ${step.details.bot_id.toUpperCase()}`);
+                    if (step.details.action) {
+                        const actionEmoji = {
+                            'move': '🚶',
+                            'attack': '⚔️',
+                            'defend': '🛡️',
+                            'collect': '📦',
+                            'use_power_up': '⚡',
+                            'special_attack': '💥',
+                            'wait': '⏸️'
+                        };
+                        const emoji = actionEmoji[step.details.action] || '🎮';
+                        details.push(`${emoji} ${step.details.action}`);
+                    }
+                    if (step.details.direction) {
+                        const dirEmoji = {
+                            'up': '⬆️',
+                            'down': '⬇️',
+                            'left': '⬅️',
+                            'right': '➡️'
+                        };
+                        details.push(`${dirEmoji[step.details.direction] || '📍'} ${step.details.direction}`);
+                    }
+                    if (step.details.target) details.push(`🎯 Ціль: ${step.details.target.toUpperCase()}`);
+                    if (step.details.damage_dealt) details.push(`💥 Шкода: ${step.details.damage_dealt}`);
+                    if (step.details.energy_cost) details.push(`⚡ Енергія: -${step.details.energy_cost}`);
+                    if (step.details.energy_gained) details.push(`⚡ Енергія: +${step.details.energy_gained}`);
+                    if (step.details.new_position) {
+                        details.push(`📍 (${step.details.new_position.x}, ${step.details.new_position.y})`);
+                    }
+                    if (step.details.weapon) details.push(`⚔️ ${step.details.weapon}`);
+                    
+                    if (details.length > 0) {
+                        infoHtml += '<br><span style="opacity: 0.9;">' + details.join(' • ') + '</span>';
+                    }
+                }
+                
+                actionText.innerHTML = infoHtml;
+            } else {
+                actionInfo.style.display = 'block';
+                actionText.innerHTML = '<strong>Очікування...</strong>';
+            }
+        }
+        
+        function updateBoardFromStep(step) {
+            if (!currentGameData) {
+                console.error('No current game data');
+                return;
+            }
+            
+            // Get game type first - needed throughout the function
+            const gameType = currentGameData.metadata?.game_type || 'simple_game';
+            const gameHandler = getGameTypeHandler(gameType);
+            
+            // Clear all cells
+            const cells = document.querySelectorAll('.board-cell');
+            if (cells.length === 0) {
+                console.warn('No board cells found, reinitializing board');
+                initializeGameBoard(currentGameData);
+            }
+            
+            cells.forEach(cell => {
+                const cellX = Number(cell.dataset.x);
+                const cellY = Number(cell.dataset.y);
+                
+                while (cell.firstChild) {
+                    cell.removeChild(cell.firstChild);
+                }
+                cell.className = 'board-cell';
+                cell.classList.remove('has-bot', 'has-item', 'has-power-up', 'has-obstacle', 'item-score', 'item-health', 'item-special', 'item-overlay');
+                cell.removeAttribute('data-item-icon');
+                cell.removeAttribute('data-item-type');
+                cell.style.removeProperty('--item-color');
+                
+                // Re-add coordinate labels on edges
+                if (cellX === 0 && cellY > 0) {
+                    const label = document.createElement('div');
+                    label.className = 'coordinate-label';
+                    label.textContent = cellY;
+                    label.style.position = 'absolute';
+                    label.style.left = '2px';
+                    label.style.top = '2px';
+                    label.style.zIndex = '2';
+                    cell.appendChild(label);
+                }
+                if (cellY === 0 && cellX > 0) {
+                    const label = document.createElement('div');
+                    label.className = 'coordinate-label';
+                    label.textContent = cellX;
+                    label.style.position = 'absolute';
+                    label.style.left = '2px';
+                    label.style.top = '2px';
+                    label.style.zIndex = '2';
+                    cell.appendChild(label);
+                }
+            });
+            
+            // Get current game state from replay data
+            const replayData = currentGameData.replay_data || [];
+            let currentTurnData = null;
+            
+            console.log('updateBoardFromStep - turn:', step.turn, 'replayData length:', replayData.length);
+            
+            // Try to find by turn number
+            if (replayData.length > 0) {
+                console.log('First replay entry structure:', Object.keys(replayData[0]));
+                console.log('First replay entry turn_number:', replayData[0].turn_number, 'turn:', replayData[0].turn);
+                
+                // Check if it's a list of states or a list of actions
+                if (replayData[0].turn !== undefined) {
+                    // Fighting game format - direct state objects
+                    currentTurnData = replayData.find(state => state.turn === step.turn);
+                    if (!currentTurnData) {
+                        // Find closest turn
+                        const states = replayData.filter(s => s.turn !== undefined && s.turn <= step.turn);
+                        if (states.length > 0) {
+                            currentTurnData = states[states.length - 1];
+                        }
+                    }
+                } else if (replayData[0].game_state) {
+                    // Simple game format - state wrapped in game_state
+                    console.log('Looking for turn_number matching step.turn:', step.turn);
+                    console.log('Available turn_numbers:', replayData.map(r => r.turn_number).slice(0, 10));
+                    
+                    // Try exact match first
+                    let stateEntry = replayData.find(state => state.turn_number === step.turn);
+                    if (!stateEntry) {
+                        // Try step.turn - 1 (in case turn_number is 0-indexed but step.turn is 1-indexed)
+                        stateEntry = replayData.find(state => state.turn_number === step.turn - 1);
+                        if (stateEntry) console.log('Found with turn_number = step.turn - 1');
+                    }
+                    if (!stateEntry) {
+                        // Try step.turn + 1 (in case turn_number is 1-indexed but step.turn is 0-indexed)
+                        stateEntry = replayData.find(state => state.turn_number === step.turn + 1);
+                        if (stateEntry) console.log('Found with turn_number = step.turn + 1');
+                    }
+                    if (stateEntry && stateEntry.game_state) {
+                        currentTurnData = stateEntry.game_state;
+                        console.log('Found stateEntry with game_state, turn_number:', stateEntry.turn_number);
+                    } else {
+                        // Find closest
+                        const states = replayData.filter(s => s.turn_number !== undefined && s.turn_number <= step.turn);
+                        if (states.length > 0) {
+                            const closest = states[states.length - 1];
+                            currentTurnData = closest.game_state || closest;
+                            console.log('Using closest state, turn_number:', closest.turn_number);
+                        } else {
+                            // If no state found, try to use the first available state
+                            if (replayData.length > 0 && replayData[0].game_state) {
+                                currentTurnData = replayData[0].game_state;
+                                console.log('Using first available state as fallback');
+                            }
+                        }
+                    }
+                } else if (replayData[0].turn_number !== undefined) {
+                    // Alternative simple game format - check if it has game_state nested
+                    // Try exact match first
+                    let stateEntry = replayData.find(state => state.turn_number === step.turn);
+                    if (!stateEntry) {
+                        // Try step.turn - 1
+                        stateEntry = replayData.find(state => state.turn_number === step.turn - 1);
+                    }
+                    if (!stateEntry) {
+                        // Try step.turn + 1
+                        stateEntry = replayData.find(state => state.turn_number === step.turn + 1);
+                    }
+                    if (stateEntry) {
+                        // Prefer game_state if it exists, otherwise use the entry itself
+                        if (stateEntry.game_state && stateEntry.game_state.bot_positions) {
+                            currentTurnData = stateEntry.game_state;
+                        } else if (stateEntry.bot_positions) {
+                            currentTurnData = stateEntry;
+                        } else {
+                            currentTurnData = stateEntry;
+                        }
+                    } else {
+                        const states = replayData.filter(s => s.turn_number !== undefined && s.turn_number <= step.turn);
+                        if (states.length > 0) {
+                            const lastState = states[states.length - 1];
+                            // Prefer game_state if it exists
+                            if (lastState.game_state && lastState.game_state.bot_positions) {
+                                currentTurnData = lastState.game_state;
+                            } else if (lastState.bot_positions) {
+                                currentTurnData = lastState;
+                            } else {
+                                currentTurnData = lastState;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Fallback: use initial state if still not found
+            if (!currentTurnData && replayData.length > 0) {
+                console.log('Using fallback: first state from replayData');
+                const firstState = replayData[0];
+                if (firstState.game_state) {
+                    currentTurnData = firstState.game_state;
+                    console.log('Using firstState.game_state');
+                } else if (firstState.bot_positions) {
+                    currentTurnData = firstState;
+                    console.log('Using firstState directly (has bot_positions)');
+                } else {
+                    // Try to find any state with game_state
+                    const stateWithGameState = replayData.find(s => s.game_state);
+                    if (stateWithGameState) {
+                        currentTurnData = stateWithGameState.game_state;
+                        console.log('Using first available state with game_state');
+                    }
+                }
+            }
+            
+            // If still no data, try to get from metadata
+            if (!currentTurnData && currentGameData.metadata) {
+                console.log('Trying to get data from metadata');
+                // Try to reconstruct from initial positions in metadata
+                if (currentGameData.metadata.detailed_steps && currentGameData.metadata.detailed_steps.length > 0) {
+                    const firstStep = currentGameData.metadata.detailed_steps[0];
+                    if (firstStep.details && firstStep.details.initial_positions) {
+                        currentTurnData = {
+                            bot_positions: firstStep.details.initial_positions
+                        };
+                        console.log('Using initial_positions from metadata');
+                    }
+                }
+                // Also try to get from replay_data directly if it exists in metadata
+                if (!currentTurnData && currentGameData.metadata.replay_data && currentGameData.metadata.replay_data.length > 0) {
+                    const firstMetaState = currentGameData.metadata.replay_data[0];
+                    if (firstMetaState.game_state) {
+                        currentTurnData = firstMetaState.game_state;
+                        console.log('Using replay_data from metadata');
+                    }
+                }
+            }
+            
+            console.log('currentTurnData found:', !!currentTurnData);
+            if (currentTurnData) {
+                console.log('currentTurnData structure:', Object.keys(currentTurnData));
+                console.log('currentTurnData full:', JSON.stringify(currentTurnData, null, 2).substring(0, 500));
+            }
+            
+            if (currentTurnData) {
+                // Get bot positions - check both direct and nested in game_state
+                let botPositions = currentTurnData.bot_positions;
+                if (!botPositions && currentTurnData.game_state) {
+                    botPositions = currentTurnData.game_state.bot_positions;
+                }
+                
+                console.log('botPositions found:', !!botPositions);
+                if (botPositions) {
+                    console.log('botPositions keys:', Object.keys(botPositions));
+                    console.log('botPositions values:', Object.values(botPositions));
+                }
+                
+                // Update bot positions with animation
+                if (botPositions && Object.keys(botPositions).length > 0) {
+                    console.log('Updating bot positions:', Object.keys(botPositions).length, 'bots');
+                    let placedCount = 0;
+                    Object.entries(botPositions).forEach(([botId, position]) => {
+                        if (!position || (position.x === undefined && position[0] !== undefined)) {
+                            // Try array format [x, y]
+                            if (Array.isArray(position) && position.length >= 2) {
+                                position = { x: position[0], y: position[1] };
+                            } else {
+                                console.warn('Invalid position for bot:', botId, position);
+                                return;
+                            }
+                        }
+                        if (position.x === undefined || position.y === undefined) {
+                            console.warn('Invalid position for bot:', botId, position);
+                            return;
+                        }
+                        
+                        const cellId = `cell-${position.x}-${position.y}`;
+                        console.log(`Looking for cell: ${cellId} for bot ${botId} at position (${position.x}, ${position.y})`);
+                        const cell = document.getElementById(cellId);
+                        if (cell) {
+                            console.log(`✓ Found cell ${cellId}, placing bot ${botId}`);
+                            placedCount++;
+                            const botNumber = botId.split('_')[1] || botId;
+                            
+                            // Get bot health if available
+                            let health = currentTurnData.bot_health?.[botId];
+                            if (health === undefined && currentTurnData.game_state) {
+                                health = currentTurnData.game_state.bot_health?.[botId];
+                            }
+                            if (health === undefined) {
+                                health = 100; // default
+                            }
+                            
+                            // Get bot score for simple game
+                            let score = null;
+                            if (gameType === 'simple_game') {
+                                score = currentTurnData.bot_scores?.[botId];
+                                if (score === undefined && currentTurnData.game_state) {
+                                    score = currentTurnData.game_state.bot_scores?.[botId];
+                                }
+                            }
+                            
+                            const botName = botId.toUpperCase();
+                            const botClass = botId.replace(/_/g, '-');
+                            const botColor = getBotColor(botId);
+                            const textColor = botColor === '#ffc107' ? '#000' : '#fff';
+                            
+                            cell.classList.add('has-bot');
+                            cell.title = `${botName} - Здоров'я: ${health}${score !== null ? ` - Очки: ${score}` : ''} - Позиція: (${position.x}, ${position.y})`;
+                            
+                            const botMarker = document.createElement('div');
+                            botMarker.className = `bot-marker ${botClass}`;
+                            botMarker.style.background = botColor;
+                            botMarker.style.color = textColor;
+                            
+                            botMarker.innerHTML = `
+                                <div class="bot-number">${botNumber}</div>
+                                <div class="bot-health">❤️${Math.round(health)}</div>
+                                ${score !== null ? `<div class="bot-score" style="font-size: 0.5em; margin-top: 1px;">⭐${Math.round(score)}</div>` : ''}
+                            `;
+                            
+                            cell.appendChild(botMarker);
+                            
+                            const itemMarker = cell.querySelector('.item-marker');
+                            if (itemMarker) {
+                                itemMarker.classList.add('overlay');
+                            }
+                            
+                            // Add animation
+                            botMarker.style.animation = 'none';
+                            requestAnimationFrame(() => {
+                                botMarker.style.animation = 'botAppear 0.3s ease-in-out';
+                    });
+                        } else {
+                            console.error(`✗ Cell not found for position: (${position.x}, ${position.y}), cellId: ${cellId}`);
+                            // Try to find all cells to debug
+                            const allCells = document.querySelectorAll('.board-cell');
+                            console.log(`Total cells on board: ${allCells.length}`);
+                            if (allCells.length > 0) {
+                                console.log('First few cell IDs:', Array.from(allCells).slice(0, 5).map(c => c.id));
+                            }
+                        }
+                    });
+                    console.log(`Successfully placed ${placedCount} out of ${Object.keys(botPositions).length} bots`);
+                } else {
+                    console.warn('No bot_positions found in currentTurnData. Available keys:', Object.keys(currentTurnData));
+                    if (currentTurnData.game_state) {
+                        console.warn('game_state keys:', Object.keys(currentTurnData.game_state));
+                    }
+                }
+                
+                // Highlight last action position
+                highlightLastAction(step);
+                
+                // Let game-specific modules decorate board (power-ups, items, etc.)
+                if (gameHandler?.renderBoardExtras) {
+                    gameHandler.renderBoardExtras({
+                        currentTurnData,
+                        getCell: (x, y) => document.getElementById(`cell-${x}-${y}`)
+                    });
+                }
+            } else {
+                console.warn('No currentTurnData found for turn:', step.turn);
+                // Show message on board
+                const gameBoard = document.getElementById('gameBoard');
+                if (gameBoard && gameBoard.children.length > 0) {
+                    const centerCell = gameBoard.children[Math.floor(gameBoard.children.length / 2)];
+                    if (centerCell) {
+                        centerCell.innerHTML = '<div style="color: #666; font-size: 0.8em; text-align: center;">Немає даних для цього ходу</div>';
+                    }
+                }
+            }
+        }
+        
+        function highlightLastAction(step) {
+            // Remove previous highlights
+            document.querySelectorAll('.board-cell.last-action').forEach(cell => {
+                cell.classList.remove('last-action');
+            });
+            
+            // Highlight cells involved in last action
+            if (step.details) {
+                if (step.details.new_position) {
+                    const cell = document.getElementById(`cell-${step.details.new_position.x}-${step.details.new_position.y}`);
+                        if (cell) {
+                        cell.classList.add('last-action');
+                        setTimeout(() => {
+                            cell.classList.remove('last-action');
+                        }, 2000);
+                    }
+                }
+                if (step.details.old_position) {
+                    const cell = document.getElementById(`cell-${step.details.old_position.x}-${step.details.old_position.y}`);
+                    if (cell) {
+                        cell.style.opacity = '0.7';
+                        setTimeout(() => {
+                            cell.style.opacity = '1';
+                        }, 1000);
+                    }
+                }
+            }
+        }
+        
+        function updateBotStats(step) {
+            const replayData = currentGameData.replay_data || [];
+            let currentTurnData = null;
+            const gameType = currentGameData.metadata?.game_type || 'simple_game';
+            const gameHandler = getGameTypeHandler(gameType);
+            
+            // Find current turn data
+            if (replayData.length > 0) {
+                if (replayData[0].turn !== undefined) {
+                    currentTurnData = replayData.find(state => state.turn === step.turn);
+                } else if (replayData[0].game_state) {
+                    const stateEntry = replayData.find(state => state.turn_number === step.turn);
+                    if (stateEntry && stateEntry.game_state) {
+                        currentTurnData = stateEntry.game_state;
+                    }
+                } else if (replayData[0].turn_number !== undefined) {
+                    currentTurnData = replayData.find(state => state.turn_number === step.turn);
+                }
+            }
+            
+            // Fallback to last available state
+            if (!currentTurnData && replayData.length > 0) {
+                let states = [];
+                if (replayData[0].turn !== undefined) {
+                    states = replayData.filter(s => s.turn !== undefined && s.turn <= step.turn);
+                } else if (replayData[0].turn_number !== undefined) {
+                    states = replayData.filter(s => s.turn_number !== undefined && s.turn_number <= step.turn);
+                }
+                if (states.length > 0) {
+                    currentTurnData = states[states.length - 1];
+                    if (currentTurnData.game_state) {
+                        currentTurnData = currentTurnData.game_state;
+                    }
+                }
+            }
+            
+            // Get metrics from metadata
+            const botMetrics = currentGameData.metadata?.bot_metrics || {};
+            const statsContainer = document.getElementById('botStatsReplay');
+            
+            if (!statsContainer) return;
+                
+                statsContainer.innerHTML = '';
+                
+            // Display bot stats via registered handler
+            if (gameHandler?.renderBotStats) {
+                gameHandler.renderBotStats({
+                    container: statsContainer,
+                    currentTurnData,
+                    botMetrics,
+                    getBotColor
+                });
+            } else {
+                statsContainer.innerHTML = '<div style="color: #666;">Немає даних для відображення статистики</div>';
+            }
+        }
+        
+        function getBotColor(botId) {
+            const colors = {
+                'bot_0': '#dc3545',
+                'bot_1': '#007bff',
+                'bot_2': '#28a745',
+                'bot_3': '#ffc107',
+                'bot_4': '#6f42c1',
+                'bot_5': '#fd7e14',
+                'bot_6': '#20c997',
+                'bot_7': '#e83e8c'
+            };
+            return colors[botId] || '#667eea';
+        }
+        
+        function updateReplayStats(step) {
+            const statsContent = document.getElementById('replayStatsContent');
+            if (!statsContent || !currentGameData) return;
+            
+            const botMetrics = currentGameData.metadata?.bot_metrics || {};
+            const gameType = currentGameData.metadata?.game_type || 'simple_game';
+            
+            let html = '';
+            
+            Object.entries(botMetrics).forEach(([botId, metrics]) => {
+                html += `
+                    <div style="margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+                        <strong>${botId.toUpperCase()}</strong>
+                        <div style="font-size: 0.85em; margin-top: 8px; color: #666;">
+                            <div>Дій: ${metrics.actions_count || 0}</div>
+                            <div>Успішних: ${metrics.successful_actions || 0}</div>
+                            <div>Помилок: ${metrics.errors_count || 0}</div>
+                            ${metrics.average_action_time ? `<div>Середній час: ${(metrics.average_action_time * 1000).toFixed(1)}ms</div>` : ''}
+                            ${metrics.damage_dealt ? `<div style="color: #dc3545;">Шкода: ${metrics.damage_dealt}</div>` : ''}
+                            ${metrics.items_collected ? `<div style="color: #28a745;">Предметів: ${metrics.items_collected}</div>` : ''}
+                            </div>
+                            </div>
+                        `;
+                    });
+            
+            statsContent.innerHTML = html || '<div style="color: #666;">Статистика буде доступна після початку відтворення</div>';
+        }
+        
+        function toggleReplay() {
+            if (isPlaying) {
+                pauseReplay();
+            } else {
+                playReplay();
+            }
+        }
+        
+        function getReplayDelay() {
+            return Math.max(120, BASE_REPLAY_DELAY / replaySpeed);
+        }
+        
+        function clearReplayTimer() {
+            if (replayTimeout) {
+                clearTimeout(replayTimeout);
+                replayTimeout = null;
+            }
+        }
+        
+        function advanceReplayStep() {
+            if (!currentGameData || !currentGameData.metadata?.detailed_steps) return false;
+            if (currentTurn >= currentGameData.metadata.detailed_steps.length - 1) {
+                pauseReplay();
+                return false;
+            }
+                    currentTurn++;
+                    updateGameState(currentTurn);
+            return true;
+        }
+        
+        function startReplayLoop() {
+            if (!isPlaying) return;
+            clearReplayTimer();
+            
+            replayTimeout = setTimeout(() => {
+                if (!advanceReplayStep()) return;
+                startReplayLoop();
+            }, getReplayDelay());
+        }
+        
+        function playReplay() {
+            if (!currentGameData || !currentGameData.metadata?.detailed_steps) {
+                console.error('No game data to replay');
+                return;
+            }
+            
+            const totalSteps = currentGameData.metadata.detailed_steps.length;
+            if (currentTurn >= totalSteps) {
+                currentTurn = 0;
+            }
+            updateGameState(currentTurn || 0);
+            
+            isPlaying = true;
+            document.getElementById('playPauseBtn').innerHTML = '⏸ Пауза';
+            startReplayLoop();
+        }
+        
+        function changeReplaySpeed(speed) {
+            replaySpeed = parseFloat(speed);
+            const speedValue = document.getElementById('speedValue');
+            if (speedValue) {
+                speedValue.textContent = speed + 'x';
+            }
+            
+            // Restart replay with new speed if playing
+            if (isPlaying) {
+                startReplayLoop();
+            }
+        }
+        
+        function closeReplay() {
+            if (isPlaying) {
+                    pauseReplay();
+                }
+            const replaySection = document.getElementById('gameReplaySection');
+            if (replaySection) {
+                replaySection.classList.add('hidden');
+            }
+            // Scroll back to results
+            const resultsSection = document.getElementById('resultsSection');
+            if (resultsSection && !resultsSection.classList.contains('hidden')) {
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function pauseReplay() {
+            isPlaying = false;
+            document.getElementById('playPauseBtn').innerHTML = '▶ Грати';
+            if (replayInterval) {
+                clearInterval(replayInterval);
+                replayInterval = null;
+            }
+            clearReplayTimer();
+        }
+        
+        function stepReplay() {
+            if (isPlaying) pauseReplay();
+            
+            if (currentTurn < currentGameData.metadata.detailed_steps.length - 1) {
+                advanceReplayStep();
+            }
+        }
+        
+        function resetReplay() {
+            if (isPlaying) pauseReplay();
+            currentTurn = 0;
+            updateGameState(0);
+        }
+        
+        function updateReplayControls() {
+            document.getElementById('currentTurn').textContent = `Крок: 0`;
+            const totalSteps = currentGameData?.metadata?.detailed_steps?.length || 0;
+            document.getElementById('totalTurns').textContent = `/ ${totalSteps}`;
+            const turnLabel = document.getElementById('turnNumberLabel');
+            if (turnLabel) {
+                turnLabel.textContent = '(Хід: 0)';
+            }
+            document.getElementById('replayProgress').textContent = '0%';
+            
+            // Initialize stats
+            if (currentGameData && currentGameData.metadata?.detailed_steps?.length > 0) {
+                updateReplayStats(currentGameData.metadata.detailed_steps[0]);
+            }
+        }
+        
+        // Helper function to show replay from results button
+        function showGameReplayFromResults() {
+            console.log('showGameReplayFromResults called, currentGameData:', currentGameData);
+            if (currentGameData) {
+                showGameReplay(currentGameData);
+            } else {
+                showMessage('Помилка: Немає даних для відтворення. Спробуйте перезавантажити результати.', 'error');
+                console.error('No currentGameData available');
+            }
+        }
+    </script>
+</body>
+</html>

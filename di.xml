@@ -1,0 +1,424 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="5.0" version="21.0.0" etag="drawio-uml" type="device">
+  <diagram id="UML-Class-Diagram" name="UML Class Diagram">
+    <mxGraphModel dx="2074" dy="1154" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Core Interfaces -->
+        <mxCell id="BotInterface" value="&lt;&lt;interface&gt;&gt;&#xa;BotInterface" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="BotInterface-init" value="+ initialize(bot_id: str, game_config: Dict) : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotInterface">
+          <mxGeometry y="30" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BotInterface-action" value="+ get_action(observation: GameObservation) : BotAction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotInterface">
+          <mxGeometry y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BotInterface-cleanup" value="+ cleanup() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotInterface">
+          <mxGeometry y="90" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="GameEngine" value="&lt;&lt;interface&gt;&gt;&#xa;GameEngine" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="280" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-init" value="+ initialize_game(bot_configs: List[Dict]) : str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="30" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-obs" value="+ get_observation(bot_id: str) : GameObservation" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-action" value="+ apply_action(action: BotAction) : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="90" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-finished" value="+ is_game_finished() : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="120" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-result" value="+ get_game_result() : GameResult" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="150" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-state" value="+ get_game_state() : GameState" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="180" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GameEngine-advance" value="+ advance_turn() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameEngine">
+          <mxGeometry y="210" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="BotExecutor" value="&lt;&lt;interface&gt;&gt;&#xa;BotExecutor" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="580" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="BotExecutor-validate" value="+ validate_code(code: str) : bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotExecutor">
+          <mxGeometry y="30" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BotExecutor-create" value="+ create_bot_instance(code: str, bot_id: str) : BotInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotExecutor">
+          <mxGeometry y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BotExecutor-lang" value="+ get_supported_language() : str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="BotExecutor">
+          <mxGeometry y="90" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="TournamentManager" value="&lt;&lt;interface&gt;&gt;&#xa;TournamentManager" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="760" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManager-create" value="+ create_tournament(name: str, game_type: str, bot_configs: List[Dict]) : str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManager">
+          <mxGeometry y="30" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManager-run" value="+ run_tournament(tournament_id: str) : Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManager">
+          <mxGeometry y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManager-status" value="+ get_tournament_status(tournament_id: str) : Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManager">
+          <mxGeometry y="90" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManager-results" value="+ get_tournament_results(tournament_id: str) : Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManager">
+          <mxGeometry y="120" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManager-delete" value="+ delete_tournament(tournament_id: str) : Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManager">
+          <mxGeometry y="150" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Data Classes -->
+        <mxCell id="GameObservation" value="GameObservation&#xa;(dataclass)" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GameObservation-fields" value="game_state: Dict[str, Any]&#xa;turn_number: int&#xa;player_id: str&#xa;available_actions: List[str]&#xa;metadata: Dict[str, Any]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="GameObservation">
+          <mxGeometry y="30" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="BotAction" value="BotAction&#xa;(dataclass)" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="300" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="BotAction-fields" value="action_type: str&#xa;parameters: Dict[str, Any]&#xa;bot_id: str&#xa;turn_number: int&#xa;timestamp: float" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="BotAction">
+          <mxGeometry y="30" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="GameResult" value="GameResult&#xa;(dataclass)" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="530" width="220" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GameResult-fields" value="winner: Optional[str]&#xa;scores: Dict[str, float]&#xa;game_duration: float&#xa;total_turns: int&#xa;replay_data: List[Dict]&#xa;metadata: Dict[str, Any]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="GameResult">
+          <mxGeometry y="30" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="GameState" value="GameState&#xa;(Enum)" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="760" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GameState-values" value="WAITING&#xa;RUNNING&#xa;FINISHED&#xa;ERROR" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="GameState">
+          <mxGeometry y="30" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Database Models -->
+        <mxCell id="Tournament-Model" value="Tournament" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Tournament-Model-attrs" value="id: int (PK)&#xa;name: str&#xa;game_type: str&#xa;status: str&#xa;created_at: DateTime&#xa;started_at: DateTime&#xa;finished_at: DateTime&#xa;config: JSON&#xa;results: JSON" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Tournament-Model">
+          <mxGeometry y="30" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Tournament-Model-rels" value="+ bots: List[Bot]&#xa;+ games: List[Game]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="Tournament-Model">
+          <mxGeometry y="210" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Bot-Model" value="Bot" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="700" y="400" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Bot-Model-attrs" value="id: int (PK)&#xa;tournament_id: int (FK)&#xa;name: str&#xa;language: str&#xa;code: str&#xa;author: str&#xa;created_at: DateTime&#xa;is_valid: bool&#xa;validation_errors: str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Bot-Model">
+          <mxGeometry y="30" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Bot-Model-rels" value="+ tournament: Tournament&#xa;+ game_participations: List[GameParticipation]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="Bot-Model">
+          <mxGeometry y="210" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Game-Model" value="Game" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="700" y="700" width="240" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Game-Model-attrs" value="id: int (PK)&#xa;tournament_id: int (FK)&#xa;game_number: int&#xa;status: str&#xa;started_at: DateTime&#xa;finished_at: DateTime&#xa;winner: str&#xa;scores: JSON&#xa;replay_data: JSON&#xa;error_message: str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Game-Model">
+          <mxGeometry y="30" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Game-Model-rels" value="+ tournament: Tournament&#xa;+ participations: List[GameParticipation]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="Game-Model">
+          <mxGeometry y="210" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="GameParticipation-Model" value="GameParticipation" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="400" width="240" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GameParticipation-Model-attrs" value="id: int (PK)&#xa;game_id: int (FK)&#xa;bot_id: int (FK)&#xa;player_id: str&#xa;score: float&#xa;actions_taken: int&#xa;errors_count: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="GameParticipation-Model">
+          <mxGeometry y="30" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GameParticipation-Model-rels" value="+ game: Game&#xa;+ bot: Bot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="GameParticipation-Model">
+          <mxGeometry y="180" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Replay-Model" value="Replay" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="700" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Replay-Model-attrs" value="id: int (PK)&#xa;game_id: int (FK)&#xa;turn_number: int&#xa;game_state: JSON&#xa;actions: JSON&#xa;timestamp: DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Replay-Model">
+          <mxGeometry y="30" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Replay-Model-rels" value="+ game: Game" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="Replay-Model">
+          <mxGeometry y="150" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Game Engines -->
+        <mxCell id="SimpleGame" value="SimpleGame" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="100" width="280" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="SimpleGame-attrs" value="- game_id: str&#xa;- bots: Dict&#xa;- game_state: Dict&#xa;- turn_number: int&#xa;- max_turns: int&#xa;- current_state: GameState&#xa;- start_time: float&#xa;- replay_data: List&#xa;- detailed_steps: List&#xa;- bot_metrics: Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="SimpleGame">
+          <mxGeometry y="30" width="280" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="SimpleGame-methods" value="+ initialize_game(...) : str&#xa;+ get_observation(...) : GameObservation&#xa;+ apply_action(...) : bool&#xa;+ is_game_finished() : bool&#xa;+ get_game_result() : GameResult&#xa;+ get_game_state() : GameState&#xa;+ advance_turn() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="SimpleGame">
+          <mxGeometry y="300" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="FightingGame" value="FightingGame" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="480" width="280" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="FightingGame-attrs" value="- game_id: str&#xa;- bots: Dict&#xa;- game_state: Dict&#xa;- turn_number: int&#xa;- max_turns: int&#xa;- current_state: GameState&#xa;- start_time: float&#xa;- replay_data: List&#xa;- detailed_steps: List&#xa;- bot_metrics: Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="FightingGame">
+          <mxGeometry y="30" width="280" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FightingGame-methods" value="+ initialize_game(...) : str&#xa;+ get_observation(...) : GameObservation&#xa;+ apply_action(...) : bool&#xa;+ is_game_finished() : bool&#xa;+ get_game_result() : GameResult&#xa;+ get_game_state() : GameState&#xa;+ advance_turn() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="FightingGame">
+          <mxGeometry y="300" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="SimpleTeamGame" value="SimpleTeamGame" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="860" width="280" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="SimpleTeamGame-attrs" value="- game_id: str&#xa;- bots: Dict&#xa;- teams: List[str]&#xa;- team_assignments: Dict&#xa;- game_state: Dict&#xa;- turn_number: int&#xa;- max_turns: int&#xa;- current_state: GameState&#xa;- start_time: float&#xa;- replay_data: List&#xa;- detailed_steps: List&#xa;- bot_metrics: Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="SimpleTeamGame">
+          <mxGeometry y="30" width="280" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="SimpleTeamGame-methods" value="+ initialize_game(...) : str&#xa;+ get_observation(...) : GameObservation&#xa;+ apply_action(...) : bool&#xa;+ is_game_finished() : bool&#xa;+ get_game_result() : GameResult&#xa;+ get_game_state() : GameState&#xa;+ advance_turn() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="SimpleTeamGame">
+          <mxGeometry y="330" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Bot Executors -->
+        <mxCell id="PythonBot" value="PythonBot" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="100" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="PythonBot-attrs" value="- bot_class: type&#xa;- bot_id: str&#xa;- bot_instance: object" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="PythonBot">
+          <mxGeometry y="30" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="PythonBot-methods" value="+ initialize(...) : void&#xa;+ get_action(...) : BotAction&#xa;+ cleanup() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="PythonBot">
+          <mxGeometry y="120" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="PythonExecutor" value="PythonExecutor" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="300" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PythonExecutor-methods" value="+ validate_code(code: str) : bool&#xa;+ create_bot_instance(code: str, bot_id: str) : BotInterface&#xa;+ get_supported_language() : str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="PythonExecutor">
+          <mxGeometry y="30" width="240" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="JavaBot" value="JavaBot" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="480" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="JavaBot-attrs" value="- docker_client: DockerClient&#xa;- container_id: str&#xa;- bot_id: str&#xa;- initialized: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="JavaBot">
+          <mxGeometry y="30" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="JavaBot-methods" value="+ initialize(...) : void&#xa;+ get_action(...) : BotAction&#xa;+ cleanup() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="JavaBot">
+          <mxGeometry y="150" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="MockJavaBot" value="MockJavaBot" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="720" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="MockJavaBot-attrs" value="- bot_id: str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="MockJavaBot">
+          <mxGeometry y="30" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="MockJavaBot-methods" value="+ initialize(...) : void&#xa;+ get_action(...) : BotAction&#xa;+ cleanup() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="MockJavaBot">
+          <mxGeometry y="120" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="JavaExecutor" value="JavaExecutor" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="920" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="JavaExecutor-attrs" value="- docker_client: DockerClient&#xa;- java_image: str&#xa;- docker_available: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="JavaExecutor">
+          <mxGeometry y="30" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="JavaExecutor-methods" value="+ validate_code(code: str) : bool&#xa;+ create_bot_instance(...) : BotInterface&#xa;+ get_supported_language() : str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="JavaExecutor">
+          <mxGeometry y="120" width="240" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Tournament Management -->
+        <mxCell id="TournamentManagerImpl" value="TournamentManagerImpl" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="100" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManagerImpl-attrs" value="- db_session: Session&#xa;- executors: Dict[str, BotExecutor]&#xa;- game_engines: Dict[str, type]&#xa;- active_games: Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="TournamentManagerImpl">
+          <mxGeometry y="30" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="TournamentManagerImpl-methods" value="+ create_tournament(...) : str&#xa;+ run_tournament(...) : Dict&#xa;+ get_tournament_status(...) : Dict&#xa;+ get_tournament_results(...) : Dict&#xa;+ delete_tournament(...) : Dict&#xa;+ clear_all_tournaments() : Dict&#xa;- _validate_bot(bot: Bot) : bool&#xa;- _run_tournament_games(...) : Dict" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="TournamentManagerImpl">
+          <mxGeometry y="150" width="300" height="270" as="geometry" />
+        </mxCell>
+
+        <!-- API Layer -->
+        <mxCell id="FlaskApp" value="Flask App&#xa;(app.py)" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#6c5ce7;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="580" width="300" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="FlaskApp-attrs" value="app: Flask&#xa;engine: Engine&#xa;SessionLocal: sessionmaker" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="FlaskApp">
+          <mxGeometry y="30" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FlaskApp-methods" value="+ get_tournament_manager() : Tuple&#xa;+ index() : str&#xa;+ get_tournaments() : JSON&#xa;+ create_tournament() : JSON&#xa;+ run_tournament(...) : JSON&#xa;+ get_tournament_status(...) : JSON&#xa;+ get_tournament_results(...) : JSON&#xa;+ delete_tournament(...) : JSON&#xa;+ clear_all_tournaments() : JSON" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1" vertex="1" parent="FlaskApp">
+          <mxGeometry y="120" width="300" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance/Implementation Relationships -->
+        <mxCell id="SimpleGame-inherits" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#b85450;" edge="1" parent="1" source="SimpleGame" target="GameEngine">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1540" y="50" as="sourcePoint" />
+            <mxPoint x="200" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FightingGame-inherits" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#b85450;" edge="1" parent="1" source="FightingGame" target="GameEngine">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1540" y="430" as="sourcePoint" />
+            <mxPoint x="200" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SimpleTeamGame-inherits" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;entryDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#b85450;" edge="1" parent="1" source="SimpleTeamGame" target="GameEngine">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1540" y="810" as="sourcePoint" />
+            <mxPoint x="200" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="PythonBot-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#9673a6;strokeDashArray=5 5;" edge="1" parent="1" source="PythonBot" target="BotInterface">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="50" as="sourcePoint" />
+            <mxPoint x="200" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JavaBot-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#9673a6;strokeDashArray=5 5;" edge="1" parent="1" source="JavaBot" target="BotInterface">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="430" as="sourcePoint" />
+            <mxPoint x="200" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MockJavaBot-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#9673a6;strokeDashArray=5 5;" edge="1" parent="1" source="MockJavaBot" target="BotInterface">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="670" as="sourcePoint" />
+            <mxPoint x="200" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="PythonExecutor-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#9673a6;strokeDashArray=5 5;" edge="1" parent="1" source="PythonExecutor" target="BotExecutor">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="250" as="sourcePoint" />
+            <mxPoint x="200" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JavaExecutor-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#9673a6;strokeDashArray=5 5;" edge="1" parent="1" source="JavaExecutor" target="BotExecutor">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="870" as="sourcePoint" />
+            <mxPoint x="200" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="TournamentManagerImpl-implements" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#d79b00;strokeDashArray=5 5;" edge="1" parent="1" source="TournamentManagerImpl" target="TournamentManager">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="2250" y="50" as="sourcePoint" />
+            <mxPoint x="200" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Usage/Dependency Relationships -->
+        <mxCell id="TournamentManagerImpl-uses-executors" value="uses" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="TournamentManagerImpl" target="BotExecutor">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="2100" y="310" as="sourcePoint" />
+            <mxPoint x="300" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TournamentManagerImpl-uses-engines" value="uses" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="TournamentManagerImpl" target="GameEngine">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="2100" y="310" as="sourcePoint" />
+            <mxPoint x="300" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PythonExecutor-creates" value="creates" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="PythonExecutor" target="PythonBot">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="420" as="sourcePoint" />
+            <mxPoint x="1920" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JavaExecutor-creates" value="creates" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="JavaExecutor" target="JavaBot">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1920" y="920" as="sourcePoint" />
+            <mxPoint x="1920" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FlaskApp-depends" value="depends on" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="FlaskApp" target="TournamentManagerImpl">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="2250" y="580" as="sourcePoint" />
+            <mxPoint x="2250" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Database Relationships -->
+        <mxCell id="Tournament-Bot-rel" value="1" style="endArrow=ERone;startArrow=ERmany;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#82b366;" edge="1" parent="1" source="Tournament-Model" target="Bot-Model">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="820" y="340" as="sourcePoint" />
+            <mxPoint x="820" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Tournament-Game-rel" value="1" style="endArrow=ERone;startArrow=ERmany;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#82b366;" edge="1" parent="1" source="Tournament-Model" target="Game-Model">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="820" y="340" as="sourcePoint" />
+            <mxPoint x="820" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Game-GameParticipation-rel" value="1" style="endArrow=ERone;startArrow=ERmany;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#82b366;" edge="1" parent="1" source="Game-Model" target="GameParticipation-Model">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="940" y="820" as="sourcePoint" />
+            <mxPoint x="1000" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bot-GameParticipation-rel" value="1" style="endArrow=ERone;startArrow=ERmany;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#82b366;" edge="1" parent="1" source="Bot-Model" target="GameParticipation-Model">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="940" y="520" as="sourcePoint" />
+            <mxPoint x="1000" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Game-Replay-rel" value="1" style="endArrow=ERone;startArrow=ERmany;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#82b366;" edge="1" parent="1" source="Game-Model" target="Replay-Model">
+          <mxGeometry width="100" height="100" relative="1" as="geometry">
+            <mxPoint x="940" y="880" as="sourcePoint" />
+            <mxPoint x="1000" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Class Usage -->
+        <mxCell id="GameEngine-uses-obs" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="GameEngine" target="GameObservation">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="400" as="sourcePoint" />
+            <mxPoint x="400" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GameEngine-uses-action" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="GameEngine" target="BotAction">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="400" as="sourcePoint" />
+            <mxPoint x="400" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GameEngine-uses-result" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="GameEngine" target="GameResult">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="400" as="sourcePoint" />
+            <mxPoint x="400" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GameEngine-uses-state" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="GameEngine" target="GameState">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="400" as="sourcePoint" />
+            <mxPoint x="400" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BotInterface-uses-action" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="BotInterface" target="BotAction">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="160" as="sourcePoint" />
+            <mxPoint x="400" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BotInterface-uses-obs" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#666666;dashed=1;" edge="1" parent="1" source="BotInterface" target="GameObservation">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="160" as="sourcePoint" />
+            <mxPoint x="400" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
